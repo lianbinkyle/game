@@ -1,15 +1,363 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>游戏大厅 · lianbinkyle</title><style>
-body{background:#10151c;color:#eff4fa;font:18px system-ui;margin:6vh auto;padding:0 5vw;max-width:1000px}header,main a{display:flex;align-items:center;justify-content:space-between}header,small,b{font:600 14px monospace;color:#b7ff78}a{color:inherit;text-decoration:none}h1{font-size:clamp(36px,7vw,72px);margin:6vh 0 1rem}p{color:#acbbcc;margin-bottom:2em}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}main a{background:#1c2532;border:1px solid #344254;border-radius:16px;padding:30px 18px;gap:16px;font-weight:650}b{margin-left:auto;font-size:22px}a:hover,a:focus-visible{color:#b7ff78;border-color:currentColor}
-</style><header>LIANBINKYLE / GAME<a href="https://github.com/lianbinkyle/game">GitHub ↗</a></header><h1>游戏大厅</h1><p>12 款浏览器游戏，点击开始游玩。</p><main><a href="KitewakeGP/index.html"><small>01</small>Kitewake GP<b>↗</b></a>
-<a href="Santas%20Gift%20Express.html"><small>02</small>Santas Gift Express<b>↗</b></a>
-<a href="Sundog.html"><small>03</small>Sundog<b>↗</b></a>
-<a href="%E4%B8%9C%E4%BA%AC%E6%BC%82%E7%A7%BB.html"><small>04</small>东京漂移<b>↗</b></a>
-<a href="%E5%80%9F%E7%9E%B3.html"><small>05</small>借瞳<b>↗</b></a>
-<a href="%E6%96%AD%E6%BD%AE%E8%A1%8C%E5%8A%A8.html"><small>06</small>断潮行动<b>↗</b></a>
-<a href="%E6%97%A5%E6%B9%BE%E5%9F%8E-%E6%B8%AF%E6%B9%BE%E9%80%9F%E9%80%92.html"><small>07</small>日湾城-港湾速递<b>↗</b></a>
-<a href="%E6%B5%AE%E5%85%89%E8%A1%8C%E8%88%9F.html"><small>08</small>浮光行舟<b>↗</b></a>
-<a href="%E7%96%BE%E9%A3%8E%E5%BF%AB%E7%BA%BF.html"><small>09</small>疾风快线<b>↗</b></a>
-<a href="%E7%A2%A7%E6%B5%B7%E9%A3%9E%E9%A9%B0.html"><small>10</small>碧海飞驰<b>↗</b></a>
-<a href="%E9%80%90%E6%98%9F%E4%B9%8B%E5%A0%A1.html"><small>11</small>逐星之堡<b>↗</b></a>
-<a href="MossPost/www/index.html"><small>12</small>苔间邮路 · Moss Post<b>↗</b></a>
-</main></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>游戏大厅 · Kyle Arcade</title>
+<meta name="description" content="在 Kyle Arcade 体验 12 款浏览器游戏，驾驶、飞行、冒险和解谜，点开就能玩。">
+<meta name="theme-color" content="#22dcf5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2318314b' d='M4 4h16v3h2v4h2v10h-7v-3H7v3H0V11h2V7h2z'/%3E%3Cpath fill='%2370e8bf' d='M5 6h14v3h1v4h2v6h-4v-3H6v3H2v-6h2V9h1z'/%3E%3Cpath d='M6 8h2v2h2v2H8v2H6v-2H4v-2h2zM14 11h2v2h-2zM17 9h2v2h-2z'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="arcade/hero.webp">
+<link rel="preload" as="image" href="arcade/atlas.webp">
+<style>
+:root{--ink:#18374e;--mint:#68e5b9;--paper:#fffef5;--sun:#ffdb57;--width:min(89%,1180px);color:var(--ink);font:16px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background-color:#f4faea;background-image:radial-gradient(#a4cdb257 1px,transparent 1.2px);background-size:16px 16px}
+button,input{font:inherit;color:inherit;background:transparent;border:0;padding:0}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;color:inherit;text-decoration:none}
+button{font-weight:750}
+button:disabled{cursor:default;filter:grayscale(.7)}
+a:focus-visible,button:focus-visible,.search:focus-within{outline:3px solid #0871ca;outline-offset:4px}
+[hidden]{display:none!important}
+svg{display:block;width:1.2em;height:1.2em;flex:none}
+.sr,.symbols{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+header{position:relative;isolation:isolate;height:clamp(320px,27vw,460px);background:#23d6f4 url(arcade/hero.webp) center 45%/100% auto no-repeat;border-bottom:3px solid var(--ink)}
+.bar,.brand,.pop,.tools,.tabs,.tabs button,.search,.detail,.love,.play,footer,footer a{display:flex;align-items:center}
+.bar{margin:auto;width:92%;max-width:1540px;padding-top:24px;justify-content:space-between}
+.brand{gap:11px;filter:drop-shadow(0 2px 0 #ffffffb8)}
+.brand svg:first-child{width:44px;height:33px;shape-rendering:crispEdges}
+.logo{width:158px;height:auto}
+.pop{gap:9px;justify-content:center;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:0 3px 0 var(--ink);transition:transform .14s,box-shadow .14s;font-weight:800}
+.github{padding:8px 16px;font-size:15px;line-height:1.4}
+.github svg{height:20px;width:20px}
+.intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(20px,1.7vw,30px);padding-bottom:1%;pointer-events:none}
+h1{position:relative;width:clamp(328px,28.6vw,465px)}
+.title{width:100%;height:auto}
+h1 i{position:absolute;width:7.2%;animation:twinkle 3s infinite steps(4);pointer-events:none}
+i svg{width:100%;height:auto;aspect-ratio:1}
+.a{left:-10%;top:19%}
+h1 .b{left:-6%;top:65%;width:4%;animation-delay:-1.4s}
+.c{right:-10%;top:46%;animation-delay:-2s}
+h1 .d{right:-5%;top:6%;width:4.2%;animation-delay:-1s}
+@keyframes twinkle{0%,70%,100%{transform:scale(1)}80%{transform:scale(.62)}90%{transform:scale(1.15)}}
+#lucky{pointer-events:auto;padding:11px 24px 12px;border-width:3px;border-radius:12px;background:var(--sun);box-shadow:inset 0 3px #fff5a3,inset 0 -4px #ffab44,0 4px var(--ink);font-size:18px;letter-spacing:1.6px;line-height:1.4}
+#lucky svg{height:25px;width:25px;transform:rotate(-12deg);transition:transform .32s}
+main,footer{width:var(--width);margin:auto}
+.tools{justify-content:space-between;gap:18px;margin:32px 0 26px}
+.tabs{gap:12px}
+.tabs button,.search{min-height:44px;border:2px solid transparent;border-radius:10px;gap:10px;padding:8px 16px;white-space:nowrap}
+.tabs svg{width:19px;height:19px}
+#all svg{width:16px;height:16px}
+.tabs button[aria-pressed=true]{border-color:var(--ink);background:var(--mint);box-shadow:inset 0 2px #bdffe6,0 3px var(--ink)}
+.tabs button span{font:700 13px/20px ui-monospace,Consolas,monospace;background:#16394c;color:#fff;border-radius:6px;min-width:25px;padding:0 4px}
+.search{width:244px;gap:10px;background:#fffffa;border-color:#214455;padding:8px 12px;box-shadow:0 2px #c2d8be}
+.search svg{width:19px;height:19px}
+.search input{font-size:15px;width:100%;outline:none;min-width:0}
+.search input::placeholder{color:#617780}
+kbd{background:#eef5e9;border:1px solid #c7d5c2;border-radius:4px;color:#597078;padding:0 6px;font:bold 13px/19px monospace}
+.search:focus-within kbd,.search:has(input:not(:placeholder-shown)) kbd{display:none}
+#games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+article{position:relative;min-width:0}
+article>a{display:block;background:#fffef8;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:14px;overflow:hidden;height:100%;transition:transform .16s,box-shadow .16s}
+.art{aspect-ratio:1.9;position:relative;overflow:hidden;background:#d2eee0;border-bottom:2px solid var(--ink)}
+.art:before{content:"";position:absolute;inset:0;background-image:url(arcade/atlas.webp);background-size:302.4% 429%;background-position:var(--x) var(--y);transition:transform .32s}
+article:nth-child(-n+3) .art:before{background-position-y:1.15%}
+article:nth-child(n+4):nth-child(-n+6) .art:before{background-position-y:33.68%}
+article:nth-child(n+7):nth-child(-n+9) .art:before{background-position-y:66.3%}
+article:nth-child(n+10) .art:before{background-position-y:98.8%}
+.detail{justify-content:space-between;gap:6px;padding:14px 16px 13px}
+.detail div{min-width:0}
+h2{font-size:clamp(16px,1.36vw,19px);font-weight:800;line-height:1.35;letter-spacing:.1px;overflow-wrap:anywhere}
+small{display:block;font-size:13px;font-weight:550;margin-top:5px;color:#5d7577;letter-spacing:.5px}
+.play,.love{justify-content:center;flex:none;border:2px solid var(--ink);border-radius:9px;transition:background-color .15s,transform .16s}
+.play{height:35px;width:38px;background:#81edc7;box-shadow:0 2px var(--ink),inset 0 2px #c0ffe6}
+.play svg{width:16px;height:16px;margin-left:2px}
+.love{position:absolute;right:10px;top:10px;background:#fffef4f0;width:33px;height:32px;box-shadow:0 2px #152f4666}
+.love svg{width:17px;height:17px}
+.love[aria-pressed=true],#saved[aria-pressed=true]{--heart:#ff6679}
+.love[aria-pressed=true]{background:#fff0e4}
+.love:after{content:"";position:absolute;inset:-7px}
+#empty{text-align:center;padding:60px 0}
+#empty svg{margin:0 auto 16px;width:40px;height:40px;--heart:#ff9c9c}
+#empty p{font-size:15px;margin:12px 0 24px}
+#clear{background:var(--mint);padding:9px 22px;margin:auto}
+footer{border-top:2px dashed #a7c6b7;margin:48px auto 0;justify-content:space-between;padding:22px 0 32px;font-size:14px;font-weight:700;color:#47636b}
+footer a{gap:8px}
+@media(hover:hover){
+ article:hover a{transform:translateY(-4px);box-shadow:0 7px var(--ink)}
+ article:hover .love{transform:translateY(-4px)}
+ article:hover .play,.github:hover{background:var(--sun)}
+ article:hover .art:before{transform:scale(1.055)}
+ .love:hover{background:#ffecd9;--heart:#ff9b9e}
+ .tabs button[aria-pressed=false]:hover{background:#def1d8}
+ .pop:not(:disabled):hover{transform:translateY(-2px)}
+ #lucky:hover svg{transform:rotate(18deg)}
+}
+.pop:active,article a:active,.tabs button:active{transform:translateY(2px)}
+@media(min-width:1720px){header{background-size:100% 120%}}
+@media(max-width:1100px){
+ :root{--width:92%}
+ #games{gap:22px 16px}
+ .detail{padding:12px 11px}
+ .play{width:31px;height:30px}
+}
+@media(max-width:980px){
+ header{height:31vw;min-height:265px;background-size:100% 100%}
+ .bar{padding-top:16px}
+ .intro{padding-bottom:0;gap:15px}
+ h1{width:30vw}
+ #lucky{font-size:16px;padding:8px 18px 10px}
+ #lucky svg{width:21px;height:21px}
+ #games{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .brand{gap:7px}.brand svg:first-child{width:36px;height:27px}.logo{width:134px}
+ .github{font-size:14px;padding:6px 12px}
+ .tools{margin:25px 0 22px}
+ .tabs{gap:6px}
+ .tabs button{padding:8px 12px}
+}
+@media(max-width:740px){
+ header{height:255px}
+ #games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ h1{width:34vw}
+ .intro{padding-top:20px}
+ .tools{gap:10px}
+ .tabs button{font-size:14px;gap:7px;padding:7px 9px}
+ .search{width:180px}
+ kbd{display:none}
+ .detail{padding:12px 15px}
+}
+@media(max-width:570px){
+ header{height:265px;background-size:135% 100%;background-position:57% center}
+ .bar{padding-top:14px}
+ .brand svg:first-child{width:33px;height:25px}
+ .logo{width:115px}.github{font-size:12px;padding:5px 9px;gap:6px}.github svg{width:17px;height:17px}
+ h1{width:clamp(218px,55vw,260px)}
+ .intro{gap:20px;padding:8px 0 0 0}
+ #lucky{font-size:14px;border-width:2px;gap:7px;letter-spacing:1px;padding:8px 15px 10px;border-radius:9px}
+ .tools{margin:21px 0 18px;flex-wrap:wrap;gap:16px}
+ .tabs{gap:4px}.tabs button{min-height:38px;font-size:14px;padding:6px 10px}.tabs button span{font-size:12px;min-width:21px;line-height:17px}
+ .tabs svg,#all svg{width:15px;height:15px}
+ .search{width:40px;min-height:38px;justify-content:center;padding:0;position:relative;cursor:pointer}
+ .search input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+ .search:focus-within,.search:has(input:not(:placeholder-shown)){width:100%;padding:7px 12px}
+ .search:focus-within input,.search input:not(:placeholder-shown){position:static;opacity:1;cursor:text}
+ #games{gap:18px 12px}
+ .art{aspect-ratio:1.57}
+ .art:before{left:-12%;right:-12%}
+ article>a{border-width:2px;border-radius:11px;box-shadow:0 3px var(--ink)}
+ .love{width:28px;height:27px;right:6px;top:6px;border-radius:7px}
+ .love svg{width:15px;height:15px}
+ .detail{padding:10px;gap:2px}
+ .detail div{min-height:42px;display:grid;align-content:center}
+ h2{font-size:clamp(13px,3.84vw,17px);letter-spacing:0}
+ small{font-size:11px;margin-top:4px}
+ .play{width:27px;height:26px;border-radius:7px}
+ .play svg{height:12px;width:12px}
+ footer{margin-top:32px}
+}
+@media(max-width:460px){
+ article[data-id="g2"] h2{font-size:clamp(12px,3.23vw,15px);letter-spacing:-.28px;font-weight:700}
+ article[data-id="g7"] h2{font-size:clamp(13px,3.55vw,16px);letter-spacing:-.2px}
+ article:is([data-id="g2"],[data-id="g7"]) .play{width:24px;height:24px}
+}
+@media(max-width:360px){.play{display:none}.tabs button{font-size:13px;padding:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="pad" viewBox="0 0 32 24">
+<path fill="currentColor" d="M5 2h7v2h8V2h7v2h2v4h1v4h2v10h-2v2h-6v-2h-2v-2H10v2H8v2H2v-2H0V12h2V8h1V4h2z"/>
+<path fill="#fffdf2" d="M6 5h6v1h8V5h6v2h1v4h1v3h1v7h-4v-2h-2v-2H9v2H7v2H3v-7h1v-3h1V7h1z"/>
+<path fill="#69debf" d="M3 18h4v-2h2v-1h14v1h2v2h4v3h-4v-2h-2v-2H9v2H7v2H3z"/>
+<path fill="currentColor" d="M8 8h3v2h2v3h-2v2H8v-2H6v-3h2z"/><path fill="#ff6470" d="M22 8h3v3h-3z"/><path fill="#4198ed" d="M18 11h3v3h-3z"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.57.11.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.2 1.76 1.2 1.03 1.77 2.7 1.25 3.36.95.11-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.47 4.47 0 0 1 1.18 3.1c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+<symbol id="heart" viewBox="0 0 18 16"><path d="M3 2h5v2h2V2h5v2h2v5h-2v2h-2v2h-2v2H7v-2H5v-2H3V9H1V4h2Z" stroke="currentColor" stroke-width="1.7" fill="var(--heart,transparent)"/></symbol>
+<symbol id="grid" viewBox="0 0 16 16"><path fill="currentColor" d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></symbol>
+<symbol id="star" viewBox="0 0 20 20"><path fill="#173856" d="M8 0h4v5h3v3h5v4h-5v3h-3v5H8v-5H5v-3H0V8h5V5h3z"/><path fill="#ffda48" d="M9 2h2v5h2v2h5v2h-5v2h-2v5H9v-5H7v-2H2V9h5V7h2z"/></symbol>
+<symbol id="play" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h3v2h3v2h3v2h2v2h-2v2H9v2H6v2H3z"/></symbol>
+<symbol id="dice" viewBox="0 0 22 22"><path fill="currentColor" d="M4 1h14v2h2v2h1v13h-2v2h-2v1H4v-1H2v-2H1V4h1V3h2z"/><path fill="#ffa874" d="M4 8h14v10H4z"/><path fill="#fffef0" d="M5 3h12v2h1v10H4V5h1z"/><path fill="currentColor" d="M6 5h3v3H6zm7 0h3v3h-3zM6 10h3v3H6zm7 0h3v3h-3z"/></symbol>
+<symbol id="search" viewBox="0 0 20 20"><path d="M6 1h7v2h2v2h2v7h-2v2h2v2h2v3h-3v-2h-2v-2h-2v1H6v-2H4v-2H2V5h2V3h2ZM7 4v1H5v7h2v1h5v-1h2V5h-2V4Z" fill-rule="evenodd" fill="currentColor"/></symbol>
+<symbol id="up" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v2h2v2h2v2h2v2h-4V7H9v8H7V7H5v2H1V7h2V5h2V3h2z"/></symbol>
+</defs></svg>
+<header id="top">
+  <div class="bar">
+    <div class="brand"><svg aria-hidden="true"><use href="#pad"/></svg><svg class="logo" viewBox="0 0 66.9 7" aria-label="Kyle Arcade" role="img"><path d="M0 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM3 1h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1ZM0 3h1v1h-1ZM1 3h1v1h-1ZM0 4h1v1h-1ZM2 4h1v1h-1ZM0 5h1v1h-1ZM3 5h1v1h-1ZM0 6h1v1h-1ZM4 6h1v1h-1ZM6.6 0h1v1h-1ZM10.6 0h1v1h-1ZM6.6 1h1v1h-1ZM10.6 1h1v1h-1ZM7.6 2h1v1h-1ZM9.6 2h1v1h-1ZM8.6 3h1v1h-1ZM8.6 4h1v1h-1ZM8.6 5h1v1h-1ZM8.6 6h1v1h-1ZM13.2 0h1v1h-1ZM13.2 1h1v1h-1ZM13.2 2h1v1h-1ZM13.2 3h1v1h-1ZM13.2 4h1v1h-1ZM13.2 5h1v1h-1ZM13.2 6h1v1h-1ZM14.2 6h1v1h-1ZM15.2 6h1v1h-1ZM16.2 6h1v1h-1ZM17.2 6h1v1h-1ZM19.799999999999997 0h1v1h-1ZM20.799999999999997 0h1v1h-1ZM21.799999999999997 0h1v1h-1ZM22.799999999999997 0h1v1h-1ZM23.799999999999997 0h1v1h-1ZM19.799999999999997 1h1v1h-1ZM19.799999999999997 2h1v1h-1ZM19.799999999999997 3h1v1h-1ZM20.799999999999997 3h1v1h-1ZM21.799999999999997 3h1v1h-1ZM22.799999999999997 3h1v1h-1ZM19.799999999999997 4h1v1h-1ZM19.799999999999997 5h1v1h-1ZM19.799999999999997 6h1v1h-1ZM20.799999999999997 6h1v1h-1ZM21.799999999999997 6h1v1h-1ZM22.799999999999997 6h1v1h-1ZM23.799999999999997 6h1v1h-1ZM29.9 0h1v1h-1ZM30.9 0h1v1h-1ZM31.9 0h1v1h-1ZM28.9 1h1v1h-1ZM32.9 1h1v1h-1ZM28.9 2h1v1h-1ZM32.9 2h1v1h-1ZM28.9 3h1v1h-1ZM29.9 3h1v1h-1ZM30.9 3h1v1h-1ZM31.9 3h1v1h-1ZM32.9 3h1v1h-1ZM28.9 4h1v1h-1ZM32.9 4h1v1h-1ZM28.9 5h1v1h-1ZM32.9 5h1v1h-1ZM28.9 6h1v1h-1ZM32.9 6h1v1h-1ZM35.5 0h1v1h-1ZM36.5 0h1v1h-1ZM37.5 0h1v1h-1ZM38.5 0h1v1h-1ZM35.5 1h1v1h-1ZM39.5 1h1v1h-1ZM35.5 2h1v1h-1ZM39.5 2h1v1h-1ZM35.5 3h1v1h-1ZM36.5 3h1v1h-1ZM37.5 3h1v1h-1ZM38.5 3h1v1h-1ZM35.5 4h1v1h-1ZM37.5 4h1v1h-1ZM35.5 5h1v1h-1ZM38.5 5h1v1h-1ZM35.5 6h1v1h-1ZM39.5 6h1v1h-1ZM43.1 0h1v1h-1ZM44.1 0h1v1h-1ZM45.1 0h1v1h-1ZM46.1 0h1v1h-1ZM42.1 1h1v1h-1ZM42.1 2h1v1h-1ZM42.1 3h1v1h-1ZM42.1 4h1v1h-1ZM42.1 5h1v1h-1ZM43.1 6h1v1h-1ZM44.1 6h1v1h-1ZM45.1 6h1v1h-1ZM46.1 6h1v1h-1ZM49.7 0h1v1h-1ZM50.7 0h1v1h-1ZM51.7 0h1v1h-1ZM48.7 1h1v1h-1ZM52.7 1h1v1h-1ZM48.7 2h1v1h-1ZM52.7 2h1v1h-1ZM48.7 3h1v1h-1ZM49.7 3h1v1h-1ZM50.7 3h1v1h-1ZM51.7 3h1v1h-1ZM52.7 3h1v1h-1ZM48.7 4h1v1h-1ZM52.7 4h1v1h-1ZM48.7 5h1v1h-1ZM52.7 5h1v1h-1ZM48.7 6h1v1h-1ZM52.7 6h1v1h-1ZM55.300000000000004 0h1v1h-1ZM56.300000000000004 0h1v1h-1ZM57.300000000000004 0h1v1h-1ZM58.300000000000004 0h1v1h-1ZM55.300000000000004 1h1v1h-1ZM59.300000000000004 1h1v1h-1ZM55.300000000000004 2h1v1h-1ZM59.300000000000004 2h1v1h-1ZM55.300000000000004 3h1v1h-1ZM59.300000000000004 3h1v1h-1ZM55.300000000000004 4h1v1h-1ZM59.300000000000004 4h1v1h-1ZM55.300000000000004 5h1v1h-1ZM59.300000000000004 5h1v1h-1ZM55.300000000000004 6h1v1h-1ZM56.300000000000004 6h1v1h-1ZM57.300000000000004 6h1v1h-1ZM58.300000000000004 6h1v1h-1ZM61.900000000000006 0h1v1h-1ZM62.900000000000006 0h1v1h-1ZM63.900000000000006 0h1v1h-1ZM64.9 0h1v1h-1ZM65.9 0h1v1h-1ZM61.900000000000006 1h1v1h-1ZM61.900000000000006 2h1v1h-1ZM61.900000000000006 3h1v1h-1ZM62.900000000000006 3h1v1h-1ZM63.900000000000006 3h1v1h-1ZM64.9 3h1v1h-1ZM61.900000000000006 4h1v1h-1ZM61.900000000000006 5h1v1h-1ZM61.900000000000006 6h1v1h-1ZM62.900000000000006 6h1v1h-1ZM63.900000000000006 6h1v1h-1ZM64.9 6h1v1h-1ZM65.9 6h1v1h-1Z" stroke="currentColor" stroke-width=".32" fill="currentColor"/></svg></div>
+    <a class="github pop" href="https://github.com/lianbinkyle/game" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+  </div>
+  <div class="intro">
+    <h1><span class="sr">游戏大厅</span><svg class="title" viewBox="-3 -3 117 32" aria-hidden="true" shape-rendering="crispEdges">
+<defs><path id="letters" d="M0 1h3v3h-3ZM2 3h3v3h-3ZM0 8h3v3h-3ZM2 10h3v3h-3ZM2 15h3v5h-3ZM1 18h3v4h-3ZM0 21h3v3h-3ZM8 0h3v4h-3ZM5 3h8v3h-8ZM6 6h3v8h-3ZM7 9h6v3h-6ZM11 11h2v11h-2ZM9 21h4v3h-4ZM5 14h3v6h-3ZM4 19h3v4h-3ZM16 0h3v4h-3ZM15 3h9v3h-9ZM14 5h3v3h-3ZM16 8h8v2h-8ZM21 10h3v2h-3ZM19 12h3v11h-3ZM15 15h9v3h-9ZM17 21h4v3h-4ZM29 3h11v3h-11ZM37 5h3v5h-3ZM36 9h3v5h-3ZM35 12h3v5h-3ZM33 15h4v5h-4ZM31 18h4v4h-4ZM29 21h4v3h-4ZM29 7h3v3h-3ZM31 9h3v3h-3ZM33 11h3v4h-3ZM36 15h3v4h-3ZM38 18h3v4h-3ZM42 0h4v11h-4ZM40 7h8v3h-8ZM47 6h6v3h-6ZM47 1h3v3h-3ZM49 3h3v2h-3ZM43 10h4v5h-4ZM44 14h4v5h-4ZM46 18h4v4h-4ZM48 21h5v3h-5ZM51 18h2v4h-2ZM50 11h3v3h-3ZM48 13h3v4h-3ZM45 16h4v3h-4ZM42 18h4v3h-4ZM40 20h4v3h-4ZM68 0h4v11h-4ZM58 6h24v4h-24ZM67 10h5v4h-5ZM66 13h4v4h-4ZM64 16h4v4h-4ZM61 18h5v4h-5ZM58 20h5v4h-5ZM71 10h3v4h-3ZM72 13h4v4h-4ZM74 16h4v4h-4ZM76 18h4v4h-4ZM78 20h4v4h-4ZM90 1h21v4h-21ZM90 4h4v12h-4ZM89 15h4v6h-4ZM87 20h5v4h-5ZM95 8h16v4h-16ZM102 11h4v12h-4ZM98 20h7v4h-7Z"/><linearGradient id="paint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset=".66" stop-color="#fffef1"/><stop offset=".66" stop-color="#fff0b1"/></linearGradient></defs>
+<g stroke="#163653" stroke-width="2.25" fill="#163653"><use href="#letters" y="2.6"/><use href="#letters" y="1.25"/><use href="#letters"/></g>
+<use href="#letters" y="1.18" fill="#57d7c2"/><use href="#letters" fill="url(#paint)"/></svg><i class="a"><svg aria-hidden="true"><use href="#star"/></svg></i><i class="b"><svg aria-hidden="true"><use href="#star"/></svg></i><i class="c"><svg aria-hidden="true"><use href="#star"/></svg></i><i class="d"><svg aria-hidden="true"><use href="#star"/></svg></i></h1>
+    <button type="button" id="lucky" class="pop" title="从当前列表中随机进入一款游戏"><svg aria-hidden="true"><use href="#dice"/></svg>随机开玩</button>
+  </div>
+</header>
+<main>
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="选择游戏列表">
+      <button type="button" id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>全部游戏<span>12</span></button>
+      <button type="button" id="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg>我的收藏</button>
+    </div>
+    <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" placeholder="搜索游戏" aria-label="搜索游戏名称或类型" autocomplete="off" maxlength="64"><kbd aria-hidden="true">/</kbd></label>
+  </div>
+  <div id="games">
+<article data-name="苔间邮路 · Moss Post" data-id="g12" style="--x:0%;--y:0%">
+  <a href="MossPost/www/index.html" aria-label="开始游戏 · 苔间邮路 · Moss Post">
+    <div class="art"></div>
+    <div class="detail"><div><h2>苔间邮路</h2><small>休闲运输</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏苔间邮路 · Moss Post" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="东京漂移" data-id="g4" style="--x:50%;--y:0%">
+  <a href="%E4%B8%9C%E4%BA%AC%E6%BC%82%E7%A7%BB.html" aria-label="开始游戏 · 东京漂移">
+    <div class="art"></div>
+    <div class="detail"><div><h2>东京漂移</h2><small>漂移竞速</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏东京漂移" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="逐星之堡" data-id="g11" style="--x:100%;--y:0%">
+  <a href="%E9%80%90%E6%98%9F%E4%B9%8B%E5%A0%A1.html" aria-label="开始游戏 · 逐星之堡">
+    <div class="art"></div>
+    <div class="detail"><div><h2>逐星之堡</h2><small>飞行冒险</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏逐星之堡" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="碧海飞驰" data-id="g10" style="--x:0%;--y:33.333333333333336%">
+  <a href="%E7%A2%A7%E6%B5%B7%E9%A3%9E%E9%A9%B0.html" aria-label="开始游戏 · 碧海飞驰">
+    <div class="art"></div>
+    <div class="detail"><div><h2>碧海飞驰</h2><small>水上竞速</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏碧海飞驰" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="Kitewake GP" data-id="g1" style="--x:50%;--y:33.333333333333336%">
+  <a href="KitewakeGP/index.html" aria-label="开始游戏 · Kitewake GP">
+    <div class="art"></div>
+    <div class="detail"><div><h2>Kitewake GP</h2><small>机车竞速</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏Kitewake GP" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="浮光行舟" data-id="g8" style="--x:100%;--y:33.333333333333336%">
+  <a href="%E6%B5%AE%E5%85%89%E8%A1%8C%E8%88%9F.html" aria-label="开始游戏 · 浮光行舟">
+    <div class="art"></div>
+    <div class="detail"><div><h2>浮光行舟</h2><small>休闲探索</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏浮光行舟" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="疾风快线" data-id="g9" style="--x:0%;--y:66.66666666666667%">
+  <a href="%E7%96%BE%E9%A3%8E%E5%BF%AB%E7%BA%BF.html" aria-label="开始游戏 · 疾风快线">
+    <div class="art"></div>
+    <div class="detail"><div><h2>疾风快线</h2><small>无尽跑酷</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏疾风快线" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="Sundog" data-id="g3" style="--x:50%;--y:66.66666666666667%">
+  <a href="Sundog.html" aria-label="开始游戏 · Sundog">
+    <div class="art"></div>
+    <div class="detail"><div><h2>Sundog</h2><small>自由飞行</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏Sundog" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="借瞳" data-id="g5" style="--x:100%;--y:66.66666666666667%">
+  <a href="%E5%80%9F%E7%9E%B3.html" aria-label="开始游戏 · 借瞳">
+    <div class="art"></div>
+    <div class="detail"><div><h2>借瞳</h2><small>解谜逃脱</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏借瞳" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="断潮行动" data-id="g6" style="--x:0%;--y:100%">
+  <a href="%E6%96%AD%E6%BD%AE%E8%A1%8C%E5%8A%A8.html" aria-label="开始游戏 · 断潮行动">
+    <div class="art"></div>
+    <div class="detail"><div><h2>断潮行动</h2><small>战术射击</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏断潮行动" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="日湾城-港湾速递" data-id="g7" style="--x:50%;--y:100%">
+  <a href="%E6%97%A5%E6%B9%BE%E5%9F%8E-%E6%B8%AF%E6%B9%BE%E9%80%9F%E9%80%92.html" aria-label="开始游戏 · 日湾城-港湾速递">
+    <div class="art"></div>
+    <div class="detail"><div><h2>日湾城 · 港湾速递</h2><small>城市驾驶</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏日湾城-港湾速递" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="Santas Gift Express" data-id="g2" style="--x:100%;--y:100%">
+  <a href="Santas%20Gift%20Express.html" aria-label="开始游戏 · Santas Gift Express">
+    <div class="art"></div>
+    <div class="detail"><div><h2>Santas Gift Express</h2><small>节日跑酷</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏Santas Gift Express" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+  </div>
+  <p class="sr" role="status" id="status"></p>
+  <div id="empty" hidden><svg aria-hidden="true"><use href="#heart"/></svg><h2></h2><p></p><button class="pop" id="clear">查看全部游戏</button></div>
+</main>
+<footer><span>© lianbinkyle</span><a href="#top">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+<noscript><style>.tools,.love,#lucky{display:none}main{padding-top:32px}</style></noscript>
+<script>
+const $=id=>document.getElementById(id)
+const games=[...document.querySelectorAll('article')]
+const storageKey='lianbinkyle.game.favorites'
+let favorites=new Set(),onlySaved=false,canStore=true
+try{
+  const ids=JSON.parse(localStorage.getItem(storageKey)||'[]')
+  if(Array.isArray(ids))favorites=new Set(ids.filter(id=>games.some(g=>g.dataset.id===id)))
+}catch{canStore=false}
+function visible(){return games.filter(g=>!g.hidden)}
+function render(){
+  const term=$('query').value.toLocaleLowerCase().trim()
+  for(const game of games){
+    const liked=favorites.has(game.dataset.id)
+    const match=(game.dataset.name+' '+game.textContent).toLowerCase().includes(term)
+    game.hidden=(onlySaved&&!liked)||!match
+    const btn=game.querySelector('button')
+    btn.setAttribute('aria-pressed',liked)
+    btn.setAttribute('aria-label',(liked?'取消收藏':'收藏')+game.dataset.name)
+    btn.title=liked?'取消收藏':'收藏游戏'
+  }
+  const count=visible().length
+  $('status').textContent='当前显示 '+count+' 款游戏'
+  $('all').setAttribute('aria-pressed',!onlySaved)
+  $('saved').setAttribute('aria-pressed',onlySaved)
+  $('empty').hidden=!!count
+  $('lucky').disabled=!count
+  if(!count){
+    $('empty').querySelector('h2').textContent=term?'没有找到匹配的游戏':'还没有收藏游戏'
+    $('empty').querySelector('p').textContent=term?'换个名称或类型试试。':'点击封面右上角的爱心，就能在这里找到它。'
+  }
+}
+function choose(saved){
+  onlySaved=saved
+  $('query').value=''
+  render()
+}
+$('all').onclick=()=>choose(false)
+$('saved').onclick=()=>choose(true)
+$('clear').onclick=()=>{choose(false);$('all').focus()}
+for(const game of games)game.querySelector('.love').onclick=()=>{
+  const id=game.dataset.id,remove=favorites.has(id)
+  if(remove)favorites.delete(id)
+  else favorites.add(id)
+  try{localStorage.setItem(storageKey,JSON.stringify([...favorites]))}catch{canStore=false}
+  render()
+  if(game.hidden)(visible()[0]?.querySelector('button')||$('clear')).focus()
+  $('status').textContent=(remove?'已取消收藏':'已收藏')+game.dataset.name+(canStore?'':'，仅在本页有效')
+}
+$('lucky').onclick=()=>{
+  const pool=visible()
+  if(pool.length)pool[Math.floor(Math.random()*pool.length)].querySelector('a').click()
+}
+$('query').oninput=render
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='/'&&document.activeElement!==$('query')){e.preventDefault();$('query').focus()}
+  if(document.activeElement===$('query')){
+    if(e.key==='Escape'){e.preventDefault();$('query').value='';$('query').blur();render()}
+    if(e.key==='Enter'&&visible().length===1)visible()[0].querySelector('a').click()
+  }
+})
+$('all').querySelector('span').textContent=games.length
+render()
+
+</script>
+</body></html>
