@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>苔间邮路 · 光照对照</title>
+<style>body{margin:4vh auto;width:min(94vw,1150px);background:#11251e;color:#f8ebcc;font:16px system-ui}h1{font-size:23px}div{position:relative;aspect-ratio:1.6;border-radius:14px;overflow:hidden}img{position:absolute;width:100%;height:100%}input{width:100%;accent-color:#ffbf44;cursor:ew-resize}b{position:absolute;bottom:1em;left:1em;background:#10281fbe;padding:6px 10px;border-radius:7px}b+b{left:auto;right:1em}select{font:inherit;padding:5px}p{line-height:1.7}</style>
+<h1>苔间邮路　/　起点光照对照</h1>
+<div><img id="game" src="realtime.png"><img id="ref" src="../art/reference.png" style="clip-path:inset(0 50% 0 0)"><b>Cycles 参考图</b><b>WebGL2 实机画面（桌面）</b></div>
+<input type="range" value="50" aria-label="比较参考图和实时渲染" oninput="ref.style.clipPath='inset(0 '+(100-value)+'% 0 0)'">
+<select aria-label="选择版本" onchange="game.src=value"><option value="realtime.png">优化后</option><option value="realtime-01.png">首轮</option></select>
+<p>拖动滑块比较同一起点。浏览器截图隐藏了界面。车身悬挂、相机缓动和叶片摆动会造成小幅错位。可重点观察树荫下的包裹、地面接触阴影、左侧邮筒和远处路面。</p></html>

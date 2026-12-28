@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>苔间邮路 · Moss Post</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<canvas id="view"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="letter" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="3"/><path d="m4 9 12 9 12-9"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="M20 6 10 16l10 10"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path stroke-width="5" d="M11 8v16M21 8v16"/></symbol>
+<symbol id="redo" viewBox="0 0 32 32"><path d="M6 15a10 10 0 1 1 2 8M6 6v9h9"/></symbol>
+<symbol id="pin" viewBox="0 0 32 32"><path d="M16 29C13 25 6 19 6 12a10 10 0 0 1 20 0c0 7-7 13-10 17ZM13 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></symbol>
+</defs></svg>
+<main id="hud" hidden>
+<header><div class="badge"><svg><use href="#letter"/></svg></div>
+<div class="info"><small id="stage">苔间邮路　 01 / 02</small><strong id="task">溪畔花房</strong></div>
+<div id="distance">24 m</div><div class="rail"><i id="progress"></i></div></header>
+<nav><button id="reset" title="回到路中 R"><svg><use href="#redo"/></svg></button><button id="menu" title="暂停 Esc"><svg><use href="#pause"/></svg></button></nav>
+<div id="pinpoint"><svg><use href="#pin"/></svg></div>
+<div id="notice" hidden></div>
+<div id="speed"><b id="km">0</b><small>km/h</small><i></i><span id="surface">泥土路</span></div>
+<div class="pad left"><button data-key="a" aria-label="左转"><svg><use href="#arrow"/></svg></button><button data-key="d" aria-label="右转"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button></div>
+<div class="pad right"><button data-key="s" aria-label="刹车和倒车"><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></button><button data-key="w" aria-label="前进"><svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></button></div>
+<div id="guide">W S 前进 / 倒车　 A D 转向　 空格 刹车 / 交付</div>
+<button id="action" hidden>交付包裹</button>
+<pre id="perf" hidden></pre>
+</main>
+<section id="sheet" hidden><article><small>M O S S　 P O S T</small><h1 id="title">休息一下</h1><p id="desc"></p>
+<div id="settings"><div class="row">辅助转向<button id="assist">开启</button></div><div class="row">画质<button id="quality">自动</button></div><div class="row">天气<button id="weather">晴天</button></div><div class="row">性能数据<button id="monitor">关闭</button></div></div>
+<button id="resume">继续驾驶</button><button id="again">重新出发</button></article></section>
+<section id="loading"><article><small>M O S S　 P O S T</small><h1>苔间邮路</h1><p id="loadingText">正在装载包裹…</p></article></section>
+<script src="matrix.js"></script><script src="renderer.js"></script><script src="game.js"></script></body></html>

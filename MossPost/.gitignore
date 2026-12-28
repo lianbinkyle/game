@@ -1,0 +1,15 @@
+node_modules/
+.sdk/
+build/
+__pycache__/
+*.blend1
+*.idsig
+*.p12
+*.jks
+*.keystore
+*.pem
+.env*
+*.log
+!qa/mobile.log
+!qa/desktop.log
+release/*.zip

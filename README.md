@@ -13,6 +13,7 @@
 - [疾风快线](https://lianbinkyle.github.io/game/%E7%96%BE%E9%A3%8E%E5%BF%AB%E7%BA%BF.html)
 - [碧海飞驰](https://lianbinkyle.github.io/game/%E7%A2%A7%E6%B5%B7%E9%A3%9E%E9%A9%B0.html)
 - [逐星之堡](https://lianbinkyle.github.io/game/%E9%80%90%E6%98%9F%E4%B9%8B%E5%A0%A1.html)
+- [苔间邮路 · Moss Post](https://lianbinkyle.github.io/game/MossPost/www/index.html) · [源码与开发文档](MossPost/) · [MIT](MossPost/LICENSE)
 
 ## 复制仓库
 
