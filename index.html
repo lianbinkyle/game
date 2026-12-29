@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>游戏大厅 · Kyle Arcade</title>
-<meta name="description" content="在 Kyle Arcade 体验 12 款浏览器游戏，驾驶、飞行、冒险和解谜，点开就能玩。">
+<meta name="description" content="在 Kyle Arcade 体验 22 款浏览器游戏，驾驶、飞行、冒险和解谜，点开就能玩。">
 <meta name="theme-color" content="#22dcf5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2318314b' d='M4 4h16v3h2v4h2v10h-7v-3H7v3H0V11h2V7h2z'/%3E%3Cpath fill='%2370e8bf' d='M5 6h14v3h1v4h2v6h-4v-3H6v3H2v-6h2V9h1z'/%3E%3Cpath d='M6 8h2v2h2v2H8v2H6v-2H4v-2h2zM14 11h2v2h-2zM17 9h2v2h-2z'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="arcade/hero.webp">
@@ -62,10 +62,6 @@ article{position:relative;min-width:0}
 article>a{display:block;background:#fffef8;border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:14px;overflow:hidden;height:100%;transition:transform .16s,box-shadow .16s}
 .art{aspect-ratio:1.9;position:relative;overflow:hidden;background:#d2eee0;border-bottom:2px solid var(--ink)}
 .art:before{content:"";position:absolute;inset:0;background-image:url(arcade/atlas.webp);background-size:302.4% 429%;background-position:var(--x) var(--y);transition:transform .32s}
-article:nth-child(-n+3) .art:before{background-position-y:1.15%}
-article:nth-child(n+4):nth-child(-n+6) .art:before{background-position-y:33.68%}
-article:nth-child(n+7):nth-child(-n+9) .art:before{background-position-y:66.3%}
-article:nth-child(n+10) .art:before{background-position-y:98.8%}
 .detail{justify-content:space-between;gap:6px;padding:14px 16px 13px}
 .detail div{min-width:0}
 h2{font-size:clamp(16px,1.36vw,19px);font-weight:800;line-height:1.35;letter-spacing:.1px;overflow-wrap:anywhere}
@@ -164,6 +160,27 @@ footer a{gap:8px}
 @media(max-width:360px){.play{display:none}.tabs button{font-size:13px;padding:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 
+.art:has(img):before{display:none}
+.art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .32s}
+@media(hover:hover){article:hover .art img{transform:scale(1.055)}}
+.tools{margin-bottom:16px}
+.filters{display:flex;align-items:center;gap:8px;margin:0 0 22px;font-size:14px}
+.filters button{border-radius:8px;padding:6px 14px;color:#416170;white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.filters button[aria-pressed=false]:hover{background:#d9eee0}
+#total{margin-left:auto;font-weight:650;color:#47636b}
+#recent svg{width:18px;height:18px}
+@media(max-width:740px){
+ .tools{flex-wrap:wrap;gap:14px}.tabs{width:100%;justify-content:space-between;gap:0}
+ .search,.search:focus-within{width:100%;padding:7px 12px;justify-content:start}
+ .search input{position:static;opacity:1;cursor:text}
+ .filters{gap:0;justify-content:space-between;font-size:13px;margin-bottom:15px}
+ .filters button{padding:7px 10px}#total{display:none}
+ .tabs button{gap:5px;padding:7px 8px}.tabs svg,#recent svg{width:15px;height:15px}
+ small{letter-spacing:0}.play{display:none}.tools{margin-bottom:10px}
+}
+@media(max-width:400px){.tabs button{font-size:13px;padding:7px 6px}.filters button{padding:7px}.tabs button svg{display:none}}
+@media(max-width:350px){.tabs button{font-size:12px}.filters button{padding:5px}small{font-size:10px}}
 </style>
 </head>
 <body>
@@ -198,90 +215,169 @@ footer a{gap:8px}
 <main>
   <div class="tools">
     <div class="tabs" role="group" aria-label="选择游戏列表">
-      <button type="button" id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>全部游戏<span>12</span></button>
+      <button type="button" id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>全部游戏<span>22</span></button>
       <button type="button" id="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg>我的收藏</button>
+      <button type="button" id="recent" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M2 8a8 8 0 1 1 1 7M2 2v6h6m2-3v6l4 2"/></svg>最近玩过</button>
     </div>
-    <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" placeholder="搜索游戏" aria-label="搜索游戏名称或类型" autocomplete="off" maxlength="64"><kbd aria-hidden="true">/</kbd></label>
+    <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" placeholder="搜名称或玩法" aria-label="搜索游戏名称或类型" autocomplete="off" maxlength="64"><kbd aria-hidden="true">/</kbd></label>
+  </div>
+  <div class="filters" role="group" aria-label="游戏类型">
+    <button aria-pressed="true" data-filter="">全部类型</button>
+    <button aria-pressed="false" data-filter="驾驶">驾驶</button>
+    <button aria-pressed="false" data-filter="探索">探索</button>
+    <button aria-pressed="false" data-filter="动作">动作</button>
+    <button aria-pressed="false" data-filter="经营">经营</button>
+    <span id="total"></span>
   </div>
   <div id="games">
-<article data-name="苔间邮路 · Moss Post" data-id="g12" style="--x:0%;--y:0%">
+<article data-name="向日葵公路 3D" data-id="Sunflower3D" data-category="驾驶" data-alias="Sunflower Drive 秋林漫步 触屏 开放探索" >
+  <a href="games/SunflowerDrive/3D/向日葵公路3D.html" aria-label="开始游戏 · 向日葵公路 3D" title="开车穿过四道彩旗，下车沿林间小径探索。">
+    <div class="art"><img src="arcade/covers/Sunflower3D.jpg" alt="" width="760" height="400" loading="eager"></div>
+    <div class="detail"><div><h2>向日葵公路 3D</h2><small>花田自驾 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏向日葵公路 3D" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="小钳渔屋" data-id="CrabCove" data-category="经营" data-alias="Crab Cove 触屏 休闲" >
+  <a href="games/小钳渔屋.html" aria-label="开始游戏 · 小钳渔屋" title="看准绿区起钩，防住偷鱼的小钳，凑齐三鲜拼盘。">
+    <div class="art"><img src="arcade/covers/CrabCove.jpg" alt="" width="760" height="400" loading="eager"></div>
+    <div class="detail"><div><h2>小钳渔屋</h2><small>钓鱼守箱 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏小钳渔屋" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="星夜漫骑" data-id="NuitRide" data-category="探索" data-alias="Nuit Ride Starry Ride 飞行 分屏 键盘 VR" >
+  <a href="games/星夜漫骑.html" aria-label="开始游戏 · 星夜漫骑" title="穿过星空下的小镇，收集光球送到教堂。支持同机分屏。">
+    <div class="art"><img src="arcade/covers/NuitRide.jpg" alt="" width="760" height="400" loading="eager"></div>
+    <div class="detail"><div><h2>星夜漫骑</h2><small>双人骑行 · 键盘操作</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏星夜漫骑" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="远汐航线" data-id="FarTide" data-category="驾驶" data-alias="Far Tide 触屏 水上 竞速" >
+  <a href="games/远汐航线.html" aria-label="开始游戏 · 远汐航线" title="驾驶六种水上载具，依次穿过浮标门进入港湾。">
+    <div class="art"><img src="arcade/covers/FarTide.jpg" alt="" width="760" height="400" loading="eager"></div>
+    <div class="detail"><div><h2>远汐航线</h2><small>群岛航行 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏远汐航线" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="赤岩荒境" data-id="RedBasin" data-category="探索" data-alias="Red Basin 键盘 驾驶 无人机" >
+  <a href="games/赤岩荒境.html" aria-label="开始游戏 · 赤岩荒境" title="用无人机寻找浅滩，驾驶越野车完成五座测站的调查。">
+    <div class="art"><img src="arcade/covers/RedBasin.jpg" alt="" width="760" height="400" loading="lazy"></div>
+    <div class="detail"><div><h2>赤岩荒境</h2><small>越野勘探 · 键鼠操作</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏赤岩荒境" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="日落尸潮" data-id="DeadHour" data-category="动作" data-alias="Dead Hour 触屏 生存 僵尸" >
+  <a href="games/日落尸潮.html" aria-label="开始游戏 · 日落尸潮" title="听辨追兵的方位，在日落前穿过车阵抵达避难所。">
+    <div class="art"><img src="arcade/covers/DeadHour.jpg" alt="" width="760" height="400" loading="lazy"></div>
+    <div class="detail"><div><h2>日落尸潮</h2><small>像素逃生 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏日落尸潮" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="爆破街区" data-id="BlastDistrict" data-category="动作" data-alias="Blast District 触屏 爆炸 解压" >
+  <a href="games/爆破街区.html" aria-label="开始游戏 · 爆破街区" title="拆掉五栋标记建筑，再为疏散车辆清出道路。">
+    <div class="art"><img src="arcade/covers/BlastDistrict.jpg" alt="" width="760" height="400" loading="lazy"></div>
+    <div class="detail"><div><h2>爆破街区</h2><small>物理拆除 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏爆破街区" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="苔径速运" data-id="MossRoute" data-category="驾驶" data-alias="Moss Route 触屏 Android 运输" >
+  <a href="MossRoute/web/index.html" aria-label="开始游戏 · 苔径速运" title="载着货物穿过苔藓和溪流，在指定地点停车交付。">
+    <div class="art"><img src="arcade/covers/MossRoute.jpg" alt="" width="760" height="400" loading="lazy"></div>
+    <div class="detail"><div><h2>苔径速运</h2><small>微缩配送 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏苔径速运" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="蟹潮渔屋" data-id="CrabTide" data-category="经营" data-alias="Crab Tide 钓鱼 键盘" >
+  <a href="games/CrabTide/蟹潮渔屋.html" aria-label="开始游戏 · 蟹潮渔屋" title="控制鱼线张力，赶蟹、卖鱼、接订单，经营五天。">
+    <div class="art"><img src="arcade/covers/CrabTide.jpg" alt="" width="760" height="400" loading="lazy"></div>
+    <div class="detail"><div><h2>蟹潮渔屋</h2><small>渔场经营 · 键鼠操作</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏蟹潮渔屋" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-name="向日葵公路 2D" data-id="SunflowerDrive" data-category="驾驶" data-alias="Sunflower Drive 触屏 秋林漫步 休闲" >
+  <a href="games/SunflowerDrive/向日葵公路.html" aria-label="开始游戏 · 向日葵公路 2D" title="自动巡航，左右换道收集向日葵和枫叶。">
+    <div class="art"><img src="arcade/covers/SunflowerDrive.jpg" alt="" width="760" height="400" loading="lazy"></div>
+    <div class="detail"><div><h2>向日葵公路 2D</h2><small>换道收集 · 触屏可玩</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
+  </a>
+  <button class="love" type="button" aria-label="收藏向日葵公路 2D" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
+</article>
+<article data-category="驾驶" data-name="苔间邮路 · Moss Post" data-id="g12" style="--x:0%;--y:1.15%">
   <a href="MossPost/www/index.html" aria-label="开始游戏 · 苔间邮路 · Moss Post">
     <div class="art"></div>
     <div class="detail"><div><h2>苔间邮路</h2><small>休闲运输</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏苔间邮路 · Moss Post" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="东京漂移" data-id="g4" style="--x:50%;--y:0%">
+<article data-category="驾驶" data-name="东京漂移" data-id="g4" style="--x:50%;--y:1.15%">
   <a href="%E4%B8%9C%E4%BA%AC%E6%BC%82%E7%A7%BB.html" aria-label="开始游戏 · 东京漂移">
     <div class="art"></div>
     <div class="detail"><div><h2>东京漂移</h2><small>漂移竞速</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏东京漂移" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="逐星之堡" data-id="g11" style="--x:100%;--y:0%">
+<article data-category="探索" data-name="逐星之堡" data-id="g11" style="--x:100%;--y:1.15%">
   <a href="%E9%80%90%E6%98%9F%E4%B9%8B%E5%A0%A1.html" aria-label="开始游戏 · 逐星之堡">
     <div class="art"></div>
     <div class="detail"><div><h2>逐星之堡</h2><small>飞行冒险</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏逐星之堡" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="碧海飞驰" data-id="g10" style="--x:0%;--y:33.333333333333336%">
+<article data-category="驾驶" data-name="碧海飞驰" data-id="g10" style="--x:0%;--y:33.68%">
   <a href="%E7%A2%A7%E6%B5%B7%E9%A3%9E%E9%A9%B0.html" aria-label="开始游戏 · 碧海飞驰">
     <div class="art"></div>
     <div class="detail"><div><h2>碧海飞驰</h2><small>水上竞速</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏碧海飞驰" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="Kitewake GP" data-id="g1" style="--x:50%;--y:33.333333333333336%">
+<article data-category="驾驶" data-name="Kitewake GP" data-id="g1" style="--x:50%;--y:33.68%">
   <a href="KitewakeGP/index.html" aria-label="开始游戏 · Kitewake GP">
     <div class="art"></div>
     <div class="detail"><div><h2>Kitewake GP</h2><small>机车竞速</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏Kitewake GP" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="浮光行舟" data-id="g8" style="--x:100%;--y:33.333333333333336%">
+<article data-category="探索" data-name="浮光行舟" data-id="g8" style="--x:100%;--y:33.68%">
   <a href="%E6%B5%AE%E5%85%89%E8%A1%8C%E8%88%9F.html" aria-label="开始游戏 · 浮光行舟">
     <div class="art"></div>
     <div class="detail"><div><h2>浮光行舟</h2><small>休闲探索</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏浮光行舟" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="疾风快线" data-id="g9" style="--x:0%;--y:66.66666666666667%">
+<article data-category="动作" data-name="疾风快线" data-id="g9" style="--x:0%;--y:66.3%">
   <a href="%E7%96%BE%E9%A3%8E%E5%BF%AB%E7%BA%BF.html" aria-label="开始游戏 · 疾风快线">
     <div class="art"></div>
     <div class="detail"><div><h2>疾风快线</h2><small>无尽跑酷</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏疾风快线" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="Sundog" data-id="g3" style="--x:50%;--y:66.66666666666667%">
+<article data-category="探索" data-name="Sundog" data-id="g3" style="--x:50%;--y:66.3%">
   <a href="Sundog.html" aria-label="开始游戏 · Sundog">
     <div class="art"></div>
     <div class="detail"><div><h2>Sundog</h2><small>自由飞行</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏Sundog" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="借瞳" data-id="g5" style="--x:100%;--y:66.66666666666667%">
+<article data-category="探索" data-name="借瞳" data-id="g5" style="--x:100%;--y:66.3%">
   <a href="%E5%80%9F%E7%9E%B3.html" aria-label="开始游戏 · 借瞳">
     <div class="art"></div>
     <div class="detail"><div><h2>借瞳</h2><small>解谜逃脱</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏借瞳" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="断潮行动" data-id="g6" style="--x:0%;--y:100%">
+<article data-category="动作" data-name="断潮行动" data-id="g6" style="--x:0%;--y:98.8%">
   <a href="%E6%96%AD%E6%BD%AE%E8%A1%8C%E5%8A%A8.html" aria-label="开始游戏 · 断潮行动">
     <div class="art"></div>
     <div class="detail"><div><h2>断潮行动</h2><small>战术射击</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏断潮行动" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="日湾城-港湾速递" data-id="g7" style="--x:50%;--y:100%">
+<article data-category="驾驶" data-name="日湾城-港湾速递" data-id="g7" style="--x:50%;--y:98.8%">
   <a href="%E6%97%A5%E6%B9%BE%E5%9F%8E-%E6%B8%AF%E6%B9%BE%E9%80%9F%E9%80%92.html" aria-label="开始游戏 · 日湾城-港湾速递">
     <div class="art"></div>
     <div class="detail"><div><h2>日湾城 · 港湾速递</h2><small>城市驾驶</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
   </a>
   <button class="love" type="button" aria-label="收藏日湾城-港湾速递" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg></button>
 </article>
-<article data-name="Santas Gift Express" data-id="g2" style="--x:100%;--y:100%">
+<article data-category="动作" data-name="Santas Gift Express" data-id="g2" style="--x:100%;--y:98.8%">
   <a href="Santas%20Gift%20Express.html" aria-label="开始游戏 · Santas Gift Express">
     <div class="art"></div>
     <div class="detail"><div><h2>Santas Gift Express</h2><small>节日跑酷</small></div><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></div>
@@ -292,57 +388,90 @@ footer a{gap:8px}
   <p class="sr" role="status" id="status"></p>
   <div id="empty" hidden><svg aria-hidden="true"><use href="#heart"/></svg><h2></h2><p></p><button class="pop" id="clear">查看全部游戏</button></div>
 </main>
-<footer><span>© lianbinkyle</span><a href="#top">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
-<noscript><style>.tools,.love,#lucky{display:none}main{padding-top:32px}</style></noscript>
+<footer><span>© lianbinkyle</span><a href="https://github.com/lianbinkyle/game/blob/main/CHANGELOG.md">更新日志</a><a href="#top">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+<noscript><style>.tools,.filters,.love,#lucky{display:none}main{padding-top:32px}</style></noscript>
 <script>
 const $=id=>document.getElementById(id)
-const games=[...document.querySelectorAll('article')]
-const storageKey='lianbinkyle.game.favorites'
-let favorites=new Set(),onlySaved=false,canStore=true
-try{
-  const ids=JSON.parse(localStorage.getItem(storageKey)||'[]')
-  if(Array.isArray(ids))favorites=new Set(ids.filter(id=>games.some(g=>g.dataset.id===id)))
-}catch{canStore=false}
-function visible(){return games.filter(g=>!g.hidden)}
+const games=[...document.querySelectorAll('#games article')]
+const byId=new Map(games.map(card=>[card.dataset.id,card]))
+const filters=[...document.querySelectorAll('[data-filter]')]
+const key='lianbinkyle.game.'
+const tabs=['all','saved','recent']
+let tab='all',category='',favorites=new Set(),recent=[]
+function read(name){
+  try{
+    const ids=JSON.parse(localStorage.getItem(key+name)||'[]')
+    return Array.isArray(ids)?[...new Set(ids.filter(id=>byId.has(id)))]:[]
+  }catch{return []}
+}
+function save(name,ids){
+  try{localStorage.setItem(key+name,JSON.stringify([...ids]));return true}
+  catch{return false}
+}
+function refresh(){
+  favorites=new Set(read('favorites'))
+  recent=read('recent')
+  render()
+}
+function visible(){return [...$('games').children].filter(g=>!g.hidden)}
+const normalize=text=>text.toLowerCase().replace(/[\s·-]+/g,'')
 function render(){
-  const term=$('query').value.toLocaleLowerCase().trim()
+  const query=normalize($('query').value)
+  const order=tab==='recent'?recent.map(id=>byId.get(id)).concat(games.filter(g=>!recent.includes(g.dataset.id))):games
+  // Keep keyboard and visual order identical when switching to history.
+  if(order.some((g,i)=>$('games').children[i]!==g))$('games').append(...order)
   for(const game of games){
-    const liked=favorites.has(game.dataset.id)
-    const match=(game.dataset.name+' '+game.textContent).toLowerCase().includes(term)
-    game.hidden=(onlySaved&&!liked)||!match
-    const btn=game.querySelector('button')
+    const {id,name,alias='',category:genre}=game.dataset
+    const liked=favorites.has(id)
+    const match=normalize([name,genre,alias,game.textContent].join(' ')).includes(query)
+    game.hidden=!match||(category&&genre!==category)||(tab==='saved'&&!liked)||(tab==='recent'&&!recent.includes(id))
+    const btn=game.querySelector('.love')
     btn.setAttribute('aria-pressed',liked)
-    btn.setAttribute('aria-label',(liked?'取消收藏':'收藏')+game.dataset.name)
+    btn.setAttribute('aria-label',(liked?'取消收藏':'收藏')+name)
     btn.title=liked?'取消收藏':'收藏游戏'
   }
+  for(const id of tabs)$(id).setAttribute('aria-pressed',id===tab)
+  for(const btn of filters)btn.setAttribute('aria-pressed',btn.dataset.filter===category)
   const count=visible().length
+  $('total').textContent=count+' 款游戏'
   $('status').textContent='当前显示 '+count+' 款游戏'
-  $('all').setAttribute('aria-pressed',!onlySaved)
-  $('saved').setAttribute('aria-pressed',onlySaved)
   $('empty').hidden=!!count
   $('lucky').disabled=!count
   if(!count){
-    $('empty').querySelector('h2').textContent=term?'没有找到匹配的游戏':'还没有收藏游戏'
-    $('empty').querySelector('p').textContent=term?'换个名称或类型试试。':'点击封面右上角的爱心，就能在这里找到它。'
+    const filtered=query||category
+    $('empty').querySelector('h2').textContent=filtered?'没有找到匹配的游戏':tab==='recent'?'还没有游玩记录':'还没有收藏游戏'
+    $('empty').querySelector('p').textContent=filtered?'换个名称或类型试试。':tab==='recent'?'从大厅打开的游戏会记录在这台设备上。':'点击封面右上角的爱心，就能在这里找到它。'
   }
 }
-function choose(saved){
-  onlySaved=saved
+function choose(id){
+  tab=id
+  category=''
   $('query').value=''
   render()
 }
-$('all').onclick=()=>choose(false)
-$('saved').onclick=()=>choose(true)
-$('clear').onclick=()=>{choose(false);$('all').focus()}
-for(const game of games)game.querySelector('.love').onclick=()=>{
-  const id=game.dataset.id,remove=favorites.has(id)
-  if(remove)favorites.delete(id)
-  else favorites.add(id)
-  try{localStorage.setItem(storageKey,JSON.stringify([...favorites]))}catch{canStore=false}
-  render()
-  if(game.hidden)(visible()[0]?.querySelector('button')||$('clear')).focus()
-  $('status').textContent=(remove?'已取消收藏':'已收藏')+game.dataset.name+(canStore?'':'，仅在本页有效')
+for(const id of tabs)$(id).onclick=()=>choose(id)
+for(const button of filters)button.onclick=()=>{category=button.dataset.filter;render()}
+$('clear').onclick=()=>{choose('all');$('all').focus()}
+for(const game of games){
+  const {id,name}=game.dataset
+  const track=()=>{
+    recent=[id,...recent.filter(old=>old!==id)].slice(0,12)
+    save('recent',recent)
+  }
+  game.querySelector('a').onclick=track
+  game.querySelector('a').onauxclick=e=>{if(e.button===1)track()}
+  game.querySelector('.love').onclick=()=>{
+    const remove=favorites.has(id)
+    if(remove)favorites.delete(id)
+    else favorites.add(id)
+    const stored=save('favorites',favorites)
+    render()
+    if(game.hidden)(visible()[0]?.querySelector('button')||$('clear')).focus()
+    $('status').textContent=(remove?'已取消收藏':'已收藏')+name+(stored?'':'，仅在本页有效')
+  }
 }
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(key))refresh()})
 $('lucky').onclick=()=>{
   const pool=visible()
   if(pool.length)pool[Math.floor(Math.random()*pool.length)].querySelector('a').click()
@@ -357,7 +486,7 @@ document.addEventListener('keydown',e=>{
   }
 })
 $('all').querySelector('span').textContent=games.length
-render()
+refresh()
 
 </script>
 </body></html>
