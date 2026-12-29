@@ -1,6 +1,4 @@
 games/** text=auto eol=lf
-MossRoute/** text=auto eol=lf
-MossRoute/android/gradlew.bat text eol=crlf
 *.astc binary
 *.glb binary
 *.bin binary

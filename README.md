@@ -2,7 +2,7 @@
 
 [打开游戏大厅](https://lianbinkyle.github.io/game/) · [上传日志](CHANGELOG.md) · [素材和许可证](NOTICES.md) · [下载校验](SHA256SUMS.txt)
 
-22 个游戏入口。想轻松逛一圈，可以从《向日葵公路 3D》出发，下车走进秋林。两个人用一副键盘，可以试试《星夜漫骑》的分屏模式。手机玩家可以在大厅搜“触屏”。
+20 个游戏入口。想轻松逛一圈，可以从《向日葵公路 3D》出发，下车走进秋林。两个人用一副键盘，可以试试《星夜漫骑》的分屏模式。手机玩家可以在大厅搜“触屏”。
 
 ## 12 月 29 日至 30 日新增
 
@@ -15,11 +15,9 @@
 | **[赤岩荒境](https://lianbinkyle.github.io/game/games/%E8%B5%A4%E5%B2%A9%E8%8D%92%E5%A2%83.html)** | 用无人机寻找浅滩，驾驶越野车完成五座测站的调查。 | WASD 驾驶，Q 放无人机，M 看地图 | [说明与源码](games/RedBasin/) · [HTML](https://raw.githubusercontent.com/lianbinkyle/game/main/games/%E8%B5%A4%E5%B2%A9%E8%8D%92%E5%A2%83.html) |
 | **[日落尸潮](https://lianbinkyle.github.io/game/games/%E6%97%A5%E8%90%BD%E5%B0%B8%E6%BD%AE.html)** | 听辨追兵的方位，在日落前穿过车阵抵达避难所。 | 方向键移动，按住空格观察 | [说明与源码](games/DeadHour/) · [HTML](https://raw.githubusercontent.com/lianbinkyle/game/main/games/%E6%97%A5%E8%90%BD%E5%B0%B8%E6%BD%AE.html) |
 | **[爆破街区](https://lianbinkyle.github.io/game/games/%E7%88%86%E7%A0%B4%E8%A1%97%E5%8C%BA.html)** | 拆掉五栋标记建筑，再为疏散车辆清出道路。 | 左键爆破，右键清障，空格慢放 | [说明与源码](games/BlastDistrict/) · [HTML](https://raw.githubusercontent.com/lianbinkyle/game/main/games/%E7%88%86%E7%A0%B4%E8%A1%97%E5%8C%BA.html) |
-| **[苔径速运](https://lianbinkyle.github.io/game/MossRoute/web/index.html)** | 载着货物穿过苔藓和溪流，在指定地点停车交付。 | W 加速，A、D 转向，到站停车 | [说明与源码](MossRoute/) · [APK 调试包](https://raw.githubusercontent.com/lianbinkyle/game/main/MossRoute/release/MossRoute-debug.apk) |
-| **[蟹潮渔屋](https://lianbinkyle.github.io/game/games/CrabTide/%E8%9F%B9%E6%BD%AE%E6%B8%94%E5%B1%8B.html)** | 控制鱼线张力，赶蟹、卖鱼、接订单，经营五天。 | A、D 转向，空格放线，↑ 收线 | [说明与源码](games/CrabTide/) · [HTML](https://raw.githubusercontent.com/lianbinkyle/game/main/games/CrabTide/%E8%9F%B9%E6%BD%AE%E6%B8%94%E5%B1%8B.html) |
 | **[向日葵公路 2D](https://lianbinkyle.github.io/game/games/SunflowerDrive/%E5%90%91%E6%97%A5%E8%91%B5%E5%85%AC%E8%B7%AF.html)** | 自动巡航，左右换道收集向日葵和枫叶。 | 左右键换道，E 切换旅程 | [说明与源码](games/SunflowerDrive/) · [HTML](https://raw.githubusercontent.com/lianbinkyle/game/main/games/SunflowerDrive/%E5%90%91%E6%97%A5%E8%91%B5%E5%85%AC%E8%B7%AF.html) |
 
-**离线游玩**　表中 HTML 链接提供原始文件。浏览器若直接显示源码，请右键另存为 .html，然后双击打开。3D 游戏建议使用支持 WebGL 2 的 Chrome 或 Edge，打开硬件加速。《苔径速运》需要静态服务器，Android 下载为调试签名版本，未经真机验证。
+**离线游玩**　表中 HTML 链接提供原始文件。浏览器若直接显示源码，请右键另存为 .html，然后双击打开。3D 游戏建议使用支持 WebGL 2 的 Chrome 或 Edge，打开硬件加速。
 
 ## 此前收录的 12 款游戏
 
@@ -54,9 +52,8 @@ python -m http.server 8000 --bind 127.0.0.1
 
 | 项目 | 在对应目录运行 |
 | --- | --- |
-| 爆破街区、小钳渔屋、蟹潮渔屋、远汐航线、星夜漫骑、赤岩荒境、向日葵公路 3D | Node.js 22.12+，先 `npm ci`，再 `npm run build` |
+| 爆破街区、小钳渔屋、远汐航线、星夜漫骑、赤岩荒境、向日葵公路 3D | Node.js 22.12+，先 `npm ci`，再 `npm run build` |
 | 日落尸潮 | `node build.cjs` |
 | 向日葵公路 2D | 安装 Python Playwright 和 Chrome，执行 `python dev/pack.py` |
-| 苔径速运 | `npm ci`、`npm run validate`、`npm run build:web`。另见 [Android 构建说明](MossRoute/docs/MOBILE.md) |
 
 各项目分别授权。请查看对应目录的 LICENSE 和[第三方说明](NOTICES.md)，特别留意字体、音频与旧项目的独立使用条件。
