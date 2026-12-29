@@ -1,0 +1,79 @@
+{
+  "cameras": [
+    {
+      "name": "Cam_Follow",
+      "position": [
+        4.37745,
+        6.47473,
+        3.04978
+      ],
+      "target": [
+        -9.35387,
+        12.35466,
+        -2.68411
+      ],
+      "forward": [
+        -0.85821,
+        0.3675,
+        -0.35837
+      ],
+      "up": [
+        0.85821,
+        -0.3675,
+        0.35837
+      ],
+      "fov": 0.88475,
+      "fovDegrees": 50.692,
+      "focalLength": 38.0,
+      "sensorWidth": 36.0,
+      "near": 0.05,
+      "far": 600.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "samples": 64,
+      "file": "ref_Follow.png",
+      "renderSeconds": 123.54
+    },
+    {
+      "name": "Cam_Diorama",
+      "position": [
+        17.74809,
+        -18.64123,
+        32.11686
+      ],
+      "target": [
+        -4.0,
+        0.0,
+        1.4
+      ],
+      "forward": [
+        -0.51781,
+        0.44384,
+        -0.73135
+      ],
+      "up": [
+        0.51781,
+        -0.44384,
+        0.73135
+      ],
+      "fov": 1.08084,
+      "fovDegrees": 61.928,
+      "focalLength": 30.0,
+      "sensorWidth": 36.0,
+      "near": 0.05,
+      "far": 600.0,
+      "resolution": [
+        960,
+        540
+      ],
+      "samples": 48,
+      "file": "ref_Diorama.png",
+      "renderSeconds": 5.08
+    }
+  ],
+  "default": "Cam_Follow",
+  "engine": "Blender Cycles (CPU)",
+  "note": "坐标系与 level.gltf 一致（glTF Y-up），引擎按需在根节点做 Y-up→Z-up 旋转"
+}

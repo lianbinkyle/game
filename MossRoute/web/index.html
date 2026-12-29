@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d2418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>苔径速运 · MossRoute</title>
+<!-- 内联 favicon：避免浏览器自动请求 /favicon.ico 产生 404 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2418'/%3E%3Cpath d='M4 21h24v4H4z' fill='%236b7a4a'/%3E%3Cpath d='M8 12h11l5 5v4H8z' fill='%23c0562f'/%3E%3Cpath d='M8 12h11l2 2H8z' fill='%23e07a45'/%3E%3Ccircle cx='11' cy='22' r='2.6' fill='%23231f1c'/%3E%3Ccircle cx='22' cy='22' r='2.6' fill='%23231f1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <!-- 加载遮罩 -->
+  <div id="loading">
+    <div class="loading-card">
+      <div class="logo">苔径速运</div>
+      <div class="sub">MossRoute · 微缩景观配送</div>
+      <div id="loading-text">正在启动…</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="panel top-left">
+      <div class="row">
+        <div class="stat">
+          <div class="label">时速</div>
+          <div class="value"><span id="hud-speed">0</span><small>km/h</small></div>
+        </div>
+        <div class="stat">
+          <div class="label">货物</div>
+          <div class="value small" id="hud-cargo">空载</div>
+        </div>
+      </div>
+      <div class="surface-line">路面 <b id="hud-surface">--</b></div>
+    </div>
+
+    <div class="panel top-right">
+      <div class="stat">
+        <div class="label">当前任务</div>
+        <div class="value small" id="hud-target">取货</div>
+        <div class="dist"><span id="hud-dist">0 m</span></div>
+      </div>
+      <div class="row compact">
+        <div class="stat"><div class="label">已送达</div><div class="value small" id="hud-delivered">0</div></div>
+        <div class="stat"><div class="label">用时</div><div class="value small" id="hud-timer">00:00</div></div>
+      </div>
+    </div>
+
+    <div class="panel bottom-left">
+      <div id="hud-hint">直行</div>
+      <div class="keys">W/S 油门刹车 · A/D 转向 · 空格手刹 · R 回起点 · C 视角 · Q/E 画质</div>
+    </div>
+
+    <div class="panel bottom-right">
+      <div class="row compact">
+        <div class="stat"><div class="label">画质</div><div class="value small" id="hud-quality">中</div></div>
+        <div class="stat"><div class="label">FPS</div><div class="value small" id="hud-fps">--</div></div>
+      </div>
+    </div>
+
+    <div id="hud-toast"></div>
+  </div>
+
+  <!-- 触屏操控 -->
+  <div id="touch-controls">
+    <div id="touch-stick"><div class="knob"></div><div class="ring"></div></div>
+    <div class="pedals">
+      <button id="touch-brake" class="pedal brake">刹</button>
+      <button id="touch-throttle" class="pedal throttle">油</button>
+    </div>
+  </div>
+
+  <script type="module" src="../game/main.js"></script>
+</body>
+</html>

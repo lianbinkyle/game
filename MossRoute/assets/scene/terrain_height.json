@@ -1,0 +1,23 @@
+{
+  "min": [
+    -30.0,
+    -30.0
+  ],
+  "max": [
+    30.0,
+    30.0
+  ],
+  "resolution": 256,
+  "dtype": "float32",
+  "endian": "little",
+  "layout": "row-major",
+  "indexFormula": "index = row * resolution + col",
+  "axes": {
+    "col": "engine X (-30 -> +30)",
+    "row": "engine Z (-30 -> +30)",
+    "value": "height in meters = engine Y"
+  },
+  "rowOrder": "ascending-engine-z",
+  "source": "terrain mesh raycast",
+  "note": "引擎坐标系：engine_x = blender_x, engine_y = blender_z(高度), engine_z = -blender_y"
+}
