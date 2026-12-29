@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星夜漫骑 · Starry Ride</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdc83;--hair:#ffe8ae50;--ink:#051636bc}
+body{margin:0;overflow:hidden;background:#061332;color:#fff8e0;font-family:"Microsoft YaHei UI",sans-serif;user-select:none}
+canvas{position:absolute;inset:0;display:block}
+#ui{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#030e2988,transparent 17%,transparent 75%,#04112ba6);text-shadow:0 2px 5px #061432}
+button,input{font:inherit;color:inherit;pointer-events:auto}
+button{cursor:pointer;border:1px solid var(--hair);background:var(--ink);transition:.18s}
+button:hover,button:focus-visible,button.on{background:#29436e;border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,.actions,.meter,.help,.pair,#guide,.badge{display:flex;align-items:center}
+header{position:absolute;left:2.6vw;right:2.6vw;top:3.5vh;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px}
+.brand svg{width:54px;height:54px;color:var(--gold);filter:drop-shadow(0 0 9px #ffce5770)}
+h1{font:normal clamp(30px,3vw,49px)/1 "STXingkai","华文行楷",KaiTi,serif;margin:0;letter-spacing:.054em;transform:rotate(-3deg)}
+.brand small{font:11px Georgia;letter-spacing:.37em;color:var(--gold);display:block;margin:6px 0 0 6px}
+.actions{gap:10px}
+.actions button,.close{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;backdrop-filter:blur(10px);position:relative}
+.actions button svg{width:21px;height:21px}
+button[data-tip]:hover:after{content:attr(data-tip);position:absolute;top:52px;white-space:nowrap;padding:5px 11px;background:#061531df;border-radius:8px;font-size:12px}
+.pair{border:1px solid var(--hair);border-radius:32px;background:var(--ink);padding:10px 20px;gap:18px;margin-right:8px;backdrop-filter:blur(10px)}
+.meter{gap:10px;line-height:1}
+.meter svg{color:var(--gold);width:25px;height:25px;filter:drop-shadow(0 0 5px #ffc74475)}
+.meter span{font-size:13px;color:#f2eee3;letter-spacing:.05em}
+.meter b{font:600 23px/1 Georgia;min-width:14px;font-variant-numeric:tabular-nums}
+.sep{height:21px;width:1px;background:var(--hair)}
+.help{position:absolute;bottom:4.6vh;left:50%;transform:translateX(-50%);gap:clamp(8px,1.3vw,24px);background:#06132ebd;border:1px solid #cce1ff40;border-radius:17px;white-space:nowrap;padding:13px 20px;font-size:13px;backdrop-filter:blur(10px)}
+.help label{display:flex;align-items:center;gap:6px}
+kbd{font:600 13px/1 Arial,sans-serif;min-width:24px;text-align:center;display:inline-block;border:1px solid #ebf2ff8a;border-bottom:2px solid #dceaff75;background:#ffffff13;border-radius:6px;padding:5px;color:white}
+.flykey,.flykey kbd{color:var(--gold);border-color:#fbd47e85}
+#speed{position:absolute;left:3vw;bottom:4.5vh;text-align:left}
+#speed strong{font:italic bold 44px/1 Arial;letter-spacing:-2px}
+#speed small{font:italic 14px Georgia;color:var(--gold);margin-left:8px}
+.badge{gap:7px;font-size:14px;letter-spacing:2px;margin-top:7px}
+.badge svg{color:var(--gold)}
+#guide{position:absolute;bottom:5vh;right:3vw;gap:10px;text-align:right}
+#guide b{font:20px Georgia}#guide small{display:block;color:#fff2c7;letter-spacing:1px;font-size:12px;margin-top:4px}
+#guide svg{width:50px;height:50px;color:var(--gold)}
+#notice{position:absolute;left:50%;top:16%;transform:translateX(-50%);padding:9px 20px;border-radius:25px;background:#031434ce;font-size:14px;opacity:0;transition:opacity .25s;color:var(--gold)}
+#duo{position:absolute;inset:0;left:50%;border-left:2px solid #ffdb96bb}
+#duo div{position:absolute;top:16%;padding:9px 16px;border-radius:22px;background:var(--ink);font-size:14px;white-space:nowrap}
+#p1{right:106%}#p2{left:6%}
+#veil{position:absolute;inset:0;background:#03103090;backdrop-filter:blur(7px);display:grid;place-items:center}
+article{position:relative;max-height:92vh;overflow:auto;width:min(480px,93vw);padding:34px 38px;border:1px solid #ffd8767a;border-radius:26px;background:linear-gradient(155deg,#152e5bf5,#091736f7);box-shadow:0 22px 120px #020819ad;text-align:center}
+.close{position:absolute;top:17px;right:17px;width:33px;height:33px;font-size:20px}
+h2{font:normal 34px KaiTi,serif;letter-spacing:3px;margin:10px 0 18px}
+article p{font-size:14px;color:#c9dbf4;line-height:1.85}
+article button:not(.close),input{border:1px solid var(--hair);border-radius:14px;padding:12px 16px;margin-top:10px;width:100%}
+article button.primary{background:var(--gold);color:#112044;font-weight:bold}
+article input{background:#06132c;text-align:center}
+article table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px 4px;border-bottom:1px solid #ffffff26}
+th{color:var(--gold);font-weight:normal}
+article strong{color:var(--gold);font:40px Georgia}
+article svg{color:var(--gold);width:34px;height:34px}
+#boot{position:absolute;inset:0;background:#0c2450;display:grid;place-content:center;text-align:center;letter-spacing:4px;color:var(--gold);font:28px KaiTi}
+@media(max-width:1140px){.help{gap:9px;font-size:12px;padding:11px}.help label{gap:4px}kbd{font-size:11px;min-width:20px;padding:4px}.meter span{font-size:12px}.pair{padding:9px 14px}.actions{gap:7px}.actions button{width:38px;height:38px}#guide svg{width:42px;height:42px}}
+@media(max-width:910px){.meter span,.brand small{display:none}.help{bottom:2.5vh}#speed,#guide{bottom:14vh}.brand svg{width:37px}.actions button{width:34px;height:34px}.pair{gap:9px;margin:0;padding:6px 11px}.meter{gap:6px}.meter b{font-size:19px}}
+@media(max-width:670px){.help{max-width:96vw;flex-wrap:wrap;justify-content:center;width:470px}.brand{display:none}.actions{margin:auto}#guide,#speed{bottom:22vh}}
+</style>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sun" viewBox="0 0 64 64"><path fill="currentColor" stroke="none" d="M32 2Q35 28 56 31Q35 34 32 61Q29 35 9 31Q29 27 32 2"/><path d="M22 10C-5 23 8 59 36 56C52 54 62 42 60 27M43 11Q57 15 57 26M48 44C43 51 25 56 17 41M12 22Q18 12 28 11"/><path fill="currentColor" d="m49 2 1.7 6 6 1.5-6 1.5-1.7 6-1.5-6-6-1.5L47 8Z"/><circle cx="9" cy="48" r="2"/></symbol>
+<symbol id="orb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path stroke="none" fill="currentColor" d="M12 4Q13 11 19 12Q13 13 12 20Q11 13 5 12Q11 11 12 4"/></symbol>
+<symbol id="church" viewBox="0 0 24 24"><path d="M12 1v5m-2-3h4M8 12l4-6 4 6v10H8zm0 2-5 3v5h18v-5l-5-3M12 13v1m0 5v3"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v4c0 5-3 9-6 9S6 12 6 7zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10"/></symbol>
+<symbol id="friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m0-17a4 4 0 0 1 0 8m2 3q4 1 4 6"/></symbol>
+<symbol id="vr" viewBox="0 0 24 24"><path d="M4 5h16q2 0 2 2v10q0 2-2 2h-4c-2 0-2-4-4-4s-2 4-4 4H4q-2 0-2-2V7q0-2 2-2Z"/><circle cx="7.5" cy="11" r="1.8"/><circle cx="16.5" cy="11" r="1.8"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m0-6-6 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8 4 8H5m8 0 4-8H9m10 8L16 4h-3M7 5h3"/></symbol>
+<symbol id="wing" viewBox="0 0 24 24"><path d="M2 12 22 3 14 22l-3-8-9-2Zm9 2L22 3"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 14 2-5 5-1-2 7 5 2 1 5M12 8l4 5h4M10 15l-4 7"/></symbol>
+</svg>
+<div id="ui">
+<header>
+<div class="brand"><svg><use href="#sun"/></svg><div><h1>星夜漫骑</h1><small>STARRY RIDE</small></div></div>
+<div class="actions">
+<div class="pair" id="totals"><div class="meter"><svg><use href="#orb"/></svg><span>携带</span><b id="carry">0</b></div><div class="sep"></div><div class="meter"><svg><use href="#church"/></svg><span>已交付</span><b id="sent">0</b></div></div>
+<button id="rank" data-tip="排行榜" aria-label="排行榜"><svg><use href="#cup"/></svg></button>
+<button id="coop" data-tip="双人同游" aria-label="双人同游"><svg><use href="#friends"/></svg></button>
+<button id="view" data-tip="VR 视角" aria-label="VR 视角"><svg><use href="#vr"/></svg></button>
+<button id="audio" data-tip="音效" aria-label="音效"><svg><use href="#sound"/></svg></button>
+<button id="menu" data-tip="暂停与玩法" aria-label="暂停与玩法"><svg><use href="#pause"/></svg></button>
+</div>
+</header>
+<div id="speed"><strong id="km">0</strong><small>km/h</small><div class="badge"><svg><use id="rideIcon" href="#bike"/></svg><span id="status">骑行</span></div></div>
+<div class="help" id="help"></div>
+<div id="guide"><div><b id="distance">62 m</b><small>教堂尖塔</small></div><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" stroke-width="1" stroke-opacity=".65" fill="#03183999"/><circle cx="27" cy="27" r="20.5" stroke-width="2" stroke-dasharray="1 7"/><g id="arrow"><path d="M27 11 36 39 27 33 18 39Z" fill="currentColor" stroke="none"/><path d="M27 15V32L20 36Z" fill="#ab6a26" stroke="none"/></g></svg></div>
+<div id="duo" hidden><div id="p1"></div><div id="p2"></div></div>
+<div id="notice"></div>
+</div>
+<div id="veil" hidden><article><button class="close" id="close" aria-label="关闭">×</button><section id="panel"></section></article></div>
+<div id="boot">✧　星夜漫骑　✧</div>
+<script>/*GAME*/</script>
+</body></html>

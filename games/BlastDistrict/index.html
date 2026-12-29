@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><title>爆破街区 · Blast District</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#192636;color:white;user-select:none;font:14px "Microsoft YaHei",sans-serif;touch-action:none}
+canvas,#hud,#markers{position:fixed;inset:0}canvas{cursor:none;touch-action:none}#hud,#markers{pointer-events:none}#hud{background:linear-gradient(155deg,#040d1c93,transparent 24%),linear-gradient(205deg,#050e1a65,transparent 21%),linear-gradient(0deg,#0308135c,transparent 16%);--edge:clamp(18px,2.5vw,44px)}
+header{position:absolute;left:var(--edge);top:var(--edge);text-shadow:0 2px 6px #06111bb3}
+h1{font-size:clamp(24px,2.1vw,35px);font-weight:1000;letter-spacing:2px;margin:0;display:flex;align-items:center;gap:12px;transform:skew(-7deg);line-height:1}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+h1 svg{width:1.36em;height:1.18em;stroke:none;fill:#ffc12e;filter:drop-shadow(0 2px 2px #06111b70)}
+.stats{display:flex;align-items:center;gap:10px;font-weight:bold;margin-top:14px;font-size:14px;letter-spacing:.6px}
+.stats b{color:#ffca41;font:bold 19px Bahnschrift,Arial}.stats em{font:16px Bahnschrift,Arial}.stats i{background:#fffe;width:1px;height:14px;opacity:.6;margin:0 3px}
+#status{display:flex;align-items:center;gap:6px}#status svg{color:#67ffce;stroke-width:2.7;filter:drop-shadow(0 1px 2px #18343b)}
+#status.bad,#status.bad svg{color:#ff7766}
+nav,footer,button,#toast,footer span,#done{display:flex;gap:9px;align-items:center}
+nav{pointer-events:auto;position:absolute;right:var(--edge);top:var(--edge)}
+button,footer,#toast,#done{background:#101923cb;backdrop-filter:blur(13px);box-shadow:0 3px 14px #08101b21,inset 0 0 0 1px #ffffff28;border:0;border-radius:9px;color:white}
+button{height:42px;min-width:42px;justify-content:center;font:600 14px "Microsoft YaHei";cursor:pointer;transition:.16s}button:hover,#slow.on{background:#ffc535;color:#13191f}button:active{transform:scale(.95)}
+#reset{padding:0 15px}#sound.off .waves,#sound.on .strike{display:none}
+footer,#toast,#done{position:absolute;bottom:var(--edge);left:50%;transform:translateX(-50%);padding:12px 19px;font-size:13px;white-space:nowrap;gap:20px}
+footer svg{width:17px;height:20px;stroke-width:1.6;color:#ffce56}footer span{gap:7px}
+#aim{position:absolute;width:36px;height:36px;transform:translate(-50%,-50%);left:50%;top:50%;filter:drop-shadow(0 1px 2px #000)}
+#aim svg{width:100%;height:100%;stroke-width:1.85}#aim.hot{color:#ffd03e}#aim:not([data-hint=""])[data-hint]::after{content:attr(data-hint);position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:12px;font-weight:bold;letter-spacing:.5px;white-space:nowrap;color:#ffcf54;background:#121921b8;padding:4px 8px;border-radius:4px}
+#chain{color:#ffcc49;font-weight:900;font-size:22px;margin-top:12px;font-style:italic}
+#toast{bottom:calc(var(--edge) + 60px);font-weight:bold;padding:9px 16px;opacity:0;transition:opacity .2s}
+#done{bottom:auto;top:10%;pointer-events:auto;padding:13px 16px;gap:12px}#done b{font-size:18px;color:#88ffcf}#done button{height:32px;background:#ffc12e;color:#16191d;padding-inline:14px}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 1px 3px #0009);width:28px;height:32px}
+.pin svg{width:100%;height:100%;stroke:none}
+#load{text-align:center;padding:24px;position:fixed;inset:0;display:grid;place-items:center;color:#ffcb4a;background:#142131;letter-spacing:3px}
+[hidden]{display:none!important}
+@media(max-width:740px),(max-height:500px){#hud{--edge:15px}footer{font-size:11px;gap:10px;padding:8px 10px}footer span{gap:3px}button{min-width:36px;height:36px}#reset{padding:0 9px}nav{gap:5px}.stats{gap:5px;margin-top:7px;font-size:12px}h1{font-size:22px}#done{top:26%}}
+@media(max-width:480px){#reset span,footer span:nth-child(2){display:none}.stats{margin-top:14px}}
+</style>
+<body>
+<canvas id="view"></canvas><div id="markers"></div>
+<div id="hud">
+<header><h1><svg viewBox="0 0 42 36"><path d="M1 33V13l10-3v23zm13 0V5l14-4v13l-9 8 5-1-5 12zm9 0 7-16 9 3-5 13zM31 6l5-2 1 6-5 1zm7 7 4-1-1 5-4-1z"/></svg>爆破街区</h1>
+<div class="stats">已拆除 <em><b id="score">0</b> / 5</em><i></i><span id="status"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" stroke-width="1.7"/><path d="M8 12l3 3 5-6"/></svg><span id="route">疏散路线畅通</span></span></div><div id="chain"></div></header>
+<nav>
+<button id="slow" title="慢动作 · 空格" aria-label="慢动作"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1-7.1 17.1M2 11v2M5 5l-1 1"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></button>
+<button id="sound" title="音效 · M" aria-label="音效" class="on" ><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="strike" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button id="reset" title="恢复初始场景 · R"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg><span>重置</span></button></nav>
+<div id="aim"><svg viewBox="0 0 36 36"><path d="M18 2v7m0 18v7M2 18h7m18 0h7"/><circle cx="18" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+<div id="done" hidden><b>街区清空</b><span id="total"></span><button id="again">再来一次</button></div>
+<div id="toast"></div>
+<footer id="hints">
+<span><svg viewBox="0 0 20 24"><rect x="2.5" y="1.5" width="15" height="21" rx="7.5"/><path fill="currentColor" d="M10 2Q3 2 3 11h7z"/></svg>左键爆破</span>
+<span><svg viewBox="0 0 20 24"><rect x="2.5" y="1.5" width="15" height="21" rx="7.5"/><path fill="currentColor" d="M10 2q7 0 7 9h-7z"/></svg>右键清障</span>
+<span><svg viewBox="0 0 24 24"><path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4M12 2v20M8 6l4-4 4 4m-8 12 4 4 4-4"/></svg>拖动环绕</span>
+<span><svg viewBox="0 0 20 24"><rect x="2.5" y="1.5" width="15" height="21" rx="7.5"/><path stroke-width="3" d="M10 6v4"/></svg>滚轮缩放</span></footer>
+</div><div id="load">正在搭建街区…</div>
+<script>/*GAME*/</script>

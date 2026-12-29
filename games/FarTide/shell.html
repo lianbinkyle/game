@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>远汐航线 · 群岛航行</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#173d53;color:white;overflow:hidden;touch-action:none;font:15px/1.4 "Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums;--g:clamp(15px,2.6vw,46px);--yellow:#ffd16a;--panel:rgba(5,28,40,.77)}
+canvas{display:block}#view,#fx{position:fixed;inset:0;width:100%;height:100%}#fx{pointer-events:none}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none;padding:0;display:inline-grid;place-items:center;touch-action:none}button:hover,button:focus-visible{filter:brightness(1.3)}button:active,button.down{transform:scale(.95);color:var(--yellow)}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#route,nav,#status,#map,#guide,#mobile,#note,#flash,#edge{position:fixed}
+#route,nav button,#map,#guide,#mobile button,#note,#edge{background:var(--panel);box-shadow:inset 0 0 0 1px #ffffff26,0 4px 16px #001e301a;backdrop-filter:blur(10px)}
+#route{left:var(--g);top:var(--g);padding:13px 17px 12px;border-radius:15px;display:grid;gap:8px 13px;align-items:center;grid-template-columns:auto 1fr auto}
+#route svg{width:32px;height:32px;color:var(--yellow);grid-row:span 2}#route strong{letter-spacing:1px;font-size:16px}#route span{font:bold 17px Arial;color:var(--yellow)}#route small{font:14px Arial;color:#c6d7dc}
+#progress{display:flex;gap:4px;grid-column:2/4}#progress b{background:#ffffff40;height:4px;flex:1;border-radius:2px}#progress b.on{background:var(--yellow)}
+nav{right:var(--g);top:var(--g);display:flex;gap:10px}nav button{border-radius:50%;height:44px;width:44px}#mute.off .sound,#mute:not(.off) .silent{display:none}
+#map{right:var(--g);bottom:var(--g);width:158px;height:158px;border-radius:50%}
+#status{bottom:var(--g);left:var(--g);width:238px;height:174px;filter:drop-shadow(0 3px 8px #001a2770)}
+#guide{left:50%;transform:translateX(-50%);bottom:var(--g);padding:10px 16px;display:flex;white-space:nowrap;gap:20px;align-items:center;border-radius:12px;transition:opacity .6s;font-size:13px}
+kbd{display:inline-grid;place-items:center;font:bold 13px Arial;border:1px solid #ffffff70;background:#ffffff16;border-radius:5px;width:22px;height:23px;margin-right:4px}
+#note,#edge,#flash{pointer-events:none;transform:translateX(-50%);left:50%;white-space:nowrap;font-weight:600}
+#note,#edge{padding:8px 18px;border-radius:30px;bottom:15%;opacity:0;transition:opacity .18s}
+#edge{top:13%;bottom:auto;color:var(--yellow)}#flash{top:19%;font-size:25px;color:#fff2ba;text-shadow:0 2px 7px #001b31;opacity:0}
+#cover{position:fixed;inset:0;background:#031f3288;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#cover[hidden]{display:none}
+article{background:#092737ed;box-shadow:0 12px 65px #001c3055;border:1px solid #ffffff2b;border-radius:22px;width:min(420px,92vw);padding:29px;text-align:center;max-height:95dvh;overflow:auto;touch-action:pan-y}
+article small{color:var(--yellow);letter-spacing:3px}h1{font-size:30px;margin:10px 0}p{color:#cce2e9;line-height:1.8;margin:12px auto 18px;font-size:14px}
+article button{width:100%;padding:11px;background:#ffffff14;border-radius:9px;font-weight:bold;margin-top:9px}#continue{background:var(--yellow);color:#0c2f41}#record{font-size:14px;color:#ffdf96}
+#mobile{display:none}
+@media(max-width:960px){#guide{gap:10px;font-size:12px;bottom:14px}#map{width:124px;height:124px}#status{width:190px;height:139px}}
+@media(pointer:coarse),(max-width:770px){
+#guide{display:none}#mobile{display:flex;justify-content:space-between;bottom:13px;left:14px;right:14px;pointer-events:none}#mobile button{pointer-events:auto;height:54px;width:58px;border-radius:18px;font-size:24px;margin:3px}#mobile small{font-size:11px}
+#map{width:98px;height:98px;bottom:84px}#status{width:154px;height:113px;bottom:79px}#route{padding:9px 11px;gap:5px 7px}#route strong{font-size:13px}#route svg{width:24px;height:24px}nav button{width:37px;height:37px}nav{gap:6px}#note{bottom:24%}
+}
+@media(max-width:600px){#route svg{display:none}#route{grid-template-columns:auto auto}#progress{grid-column:1/3}#edge{top:18%}#flash{top:23%}#note{bottom:26%;font-size:13px}}
+@media(max-height:530px){body{--g:12px}#map{width:80px;height:80px}#status{width:130px;height:95px}#edge{top:18%;font-size:12px}#flash{top:26%;font-size:18px}article{padding:13px}h1{margin:3px}p{margin:6px}#note{bottom:10%;font-size:12px}}
+nav #fleet{display:flex;align-items:center;gap:8px;border-radius:32px;width:auto;padding:0 15px;color:var(--yellow);font-weight:650;font-size:14px}
+#fleet svg{width:21px}#fleet::after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.8px 1.8px 0;margin:-3px 1px 0 0}
+#dock{background:#082433f7;color:white;border:1px solid #ffffff35;border-radius:22px;width:min(860px,95vw);padding:0;overflow:hidden;max-height:95dvh;box-shadow:0 25px 110px #02253890}
+#dock::backdrop{background:#031c2c73;backdrop-filter:blur(6px)}
+#dock section{padding:23px;overflow:auto;max-height:94dvh;touch-action:pan-y}
+#dock header{display:flex;align-items:center;justify-content:space-between;gap:8px}#dock h2{font-size:23px;letter-spacing:1px;margin:0}
+#dock p{font-size:13px;margin:5px 0 15px;line-height:1.65;color:#c4d6df}
+#exitDock{width:35px;height:35px;border-radius:50%;background:#ffffff15;font-size:24px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.craft{border-radius:14px;display:flex;flex-direction:column;align-items:stretch;padding:14px;background:linear-gradient(#163848,#103141);box-shadow:inset 0 0 0 1px #ffffff18;touch-action:pan-y}
+.craft[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--yellow);background:linear-gradient(#224653,#193a46)}
+.craft:focus-visible{outline:2px solid #8df0ff;outline-offset:2px}
+.craft span{display:flex;align-items:center;gap:6px}
+.craft i{font:600 12px "Microsoft Yahei",sans-serif;color:var(--yellow);margin-left:auto}
+.craft[aria-pressed=false] i{display:none}
+.craft canvas{width:100%;height:clamp(80px,15vh,130px);object-fit:contain;transform:scaleY(-1);filter:drop-shadow(0 -7px 5px #00121e50);pointer-events:none}
+.noPreview canvas{display:none}.craft small{text-align:left;color:#aed1da;margin:4px 0}
+.spec{justify-content:space-between}.spec b{font-size:21px;color:var(--yellow)}.spec em{font:500 12px "Microsoft Yahei",sans-serif;color:#e4f7ff}
+#dock footer{margin-top:16px;text-align:center;color:#b0c7d1;font-size:13px}
+@media(max-width:1040px){#guide{gap:9px;font-size:12px}}
+@media(max-width:840px){#fleet #shipName,nav #fleet::after{display:none}nav #fleet{width:37px;justify-content:center;padding:0}}
+@media(max-width:620px){#choices{grid-template-columns:repeat(2,1fr);gap:8px}#dock section{padding:12px}#dock h2{font-size:19px}.craft{padding:10px;font-size:14px}.craft canvas{height:clamp(60px,11vh,100px)}.craft kbd{display:none}#dock p,#dock footer{font-size:12px}.spec b{font-size:18px}#dock footer{margin-top:10px}}
+@media(max-width:355px){nav{gap:4px}nav button,nav #fleet{width:32px;height:32px}#route{padding:8px}#route strong{font-size:12px}.craft{padding:8px;font-size:12px}}
+@media(max-height:590px) and (min-width:621px){.craft{padding:8px}.craft canvas{height:clamp(42px,12vh,78px)}#dock section{padding:12px}#choices{gap:7px}#dock p{margin:0 0 6px}#dock footer{display:none}.spec b{font-size:16px}}
+#note{top:calc(var(--g) + 58px);bottom:auto;left:auto;right:var(--g);transform:none;font-size:14px}
+@media(max-width:960px){nav #fleet{width:44px;justify-content:center;padding:0}#fleet #shipName,nav #fleet::after{display:none}}
+@media(pointer:coarse),(max-width:770px){nav #fleet{width:37px}#note{font-size:12px;padding:7px 11px}}
+@media(max-width:610px){#note,#edge{top:125px;left:50%;right:auto;transform:translateX(-50%)}#flash{top:172px;font-size:19px}}
+@media(max-width:355px){nav #fleet{width:32px}}
+@media(max-height:530px) and (min-width:611px){#note{top:64px;font-size:12px}#flash{font-size:17px}}
+</style></head><body>
+<canvas id="view"></canvas><canvas id="fx"></canvas>
+<div id="route"><svg viewBox="0 0 32 32"><path d="M3 23q3-3 7 0t7 0 7 0 6 0M3 28q3-3 7 0t7 0 7 0 6 0M8 19l3-9h10l3 9M10 14h12M16 10V5m-3 0h6M8 6 6 4m18 2 2-2"/></svg><strong>穿越浮标门</strong><span><i id="count" style="font-style:normal">0</i> <small>/ 6</small></span><div id="progress"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+<nav><button id="fleet" title="更换载具 (V)" aria-label="更换载具" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="m3 12 9-3 9 3-3 6-6-2-6 2zM6 11V6h12v5m-6-5V3m-9 18 3-1 6 1 6-1 3 1"/></svg><span id="shipName">近海渔船</span></button><button id="cam" aria-label="切换镜头" title="切换镜头 (C)"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="mute" class="off" aria-label="开关音效" title="音效 (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="sound" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silent" d="m17 10 5 5m0-5-5 5"/></svg></button><button id="pause" title="暂停 (Esc)" aria-label="暂停"><svg viewBox="0 0 24 24" style="stroke-width:3.6"><path d="M8 6v12m8-12v12"/></svg></button></nav>
+<canvas id="map" width="400" height="400"></canvas><canvas id="status" width="600" height="438"></canvas>
+<div id="guide"><span><kbd>W</kbd><kbd>S</kbd>油门</span><span><kbd>A</kbd><kbd>D</kbd>转向</span><span><kbd>V</kbd>换船</span><span><kbd>C</kbd>镜头</span><span><kbd>R</kbd>重试</span></div>
+<div id="mobile"><div><button data-k="a" aria-label="左转">◀</button><button data-k="d" aria-label="右转">▶</button></div><div><button data-k="s">−<small>减速</small></button><button data-k="w">+<small>加速</small></button></div></div>
+<div id="note"></div><div id="edge"></div><div id="flash"></div>
+<div id="cover" hidden><article><small>远 汐 航 线</small><h1 id="title"></h1><div id="record"></div><p id="info"></p><button id="continue"></button><button id="pausedDock">更换载具　V</button><button id="reset">重新出发　R</button></article></div>
+<dialog id="dock" aria-labelledby="fleetTitle"><section><header><h2 id="fleetTitle">选择载具</h2><button id="exitDock" aria-label="关闭">×</button></header>
+<p>每款标注极速和全油门从静止加速到极速的时间。换船保留航向、油门和航线进度。</p>
+<div id="choices"></div><footer>点选载具继续航行　·　航行中按 1–6 可直接切换</footer></section></dialog>
+<script>/*BUNDLE*/</script></body></html>

@@ -1,0 +1,30 @@
+let press=k=>p.keyboard.press(k),snap=async name=>{await p.waitForTimeout(460);await p.screenshot({path:name+'.jpg',quality:92})}
+await press('l');await press('t');await press('x')
+await press('f');await p.waitForTimeout(1200);console.log('winch',await p.evaluate(()=>window.probe()));await press('f')
+let id='red-basin-field-v1'
+await press('Escape');await press('Escape')
+let data=await p.evaluate(id=>JSON.parse(localStorage.getItem(id)),id)
+console.log(data)
+async function jump(x,z,yaw=0){
+ Object.assign(data.v,{x,z,yaw});await p.evaluate(([id,d])=>localStorage.setItem(id,JSON.stringify(d)),[id,data])
+ await p.goto('about:blank')
+ await p.addInitScript(({id,data})=>{if(location.protocol==='file:')localStorage.setItem(id,JSON.stringify(data))},{id,data})
+ await p.goto(pathToFileURL('../赤岩荒境.html').href)
+ await p.waitForFunction(()=>window.ready,undefined,{timeout:45000})
+}
+for(let [i,x,z] of [[0,12,126],[1,-87,20],[2,-206,-128],[3,43,-142],[4,204,-244]]){
+ await jump(x,z)
+ if(i===2){await press('q');await p.mouse.wheel(0,140);await p.waitForTimeout(120);await p.mouse.wheel(0,140)}
+ if(i===1)await snap('station')
+ let k=i===3?'f':'e';await p.keyboard.down(k)
+ await p.waitForFunction(([id,i])=>JSON.parse(localStorage.getItem(id)).completed.includes(i),[id,i],{timeout:19000})
+ await p.keyboard.up(k)
+ data=await p.evaluate(id=>JSON.parse(localStorage.getItem(id)),id)
+ console.log({i,completed:data.completed,won:data.won})
+}
+await snap('win')
+await jump(-87,66);await snap('river')
+await jump(-48,riverEstimate())
+function riverEstimate(){return 47}
+await p.waitForFunction(()=>document.querySelector('#warning').textContent.includes('救援'),undefined,{timeout:15000})
+await press('r');console.log('rescue',await p.evaluate(()=>window.probe()))

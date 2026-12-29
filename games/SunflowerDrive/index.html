@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#172d4b">
+<title>向日葵公路 · 秋林漫步</title>
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1.5 0h3M12 7.5v.1" stroke-width="2.3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5q0-2 2-.9L21 11q1.6 1 0 2L8 20.4q-2 1.1-2-.9Z" fill="currentColor"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7" stroke-width="2.5"/></symbol>
+<symbol id="step" viewBox="0 0 24 24"><circle cx="14" cy="3.5" r="1.7" fill="currentColor"/><path d="m7 13 1-4 5-2 3 4 4 1m-7-5-2 7 4.5 3 1 5m-6-6L8 20l-4 1" stroke-width="2.35"/></symbol>
+<symbol id="vehicle" viewBox="0 0 24 24"><path d="m4 10 2-6h12l2 6m-18 3 2-3h16l2 3v5H2zM5 18v2m14-2v2M6 14h2m8 0h2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" fill="currentColor" stroke="none"/><circle cx="12" cy="9" r="3.1" fill="#183351" stroke="none"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1C10 0 14 8 21 4v10c-7 4-11-4-17 0z" fill="currentColor"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16" stroke-width="2.6"/></symbol>
+</defs>
+</svg>
+<main id="game" data-state="ready">
+<canvas id="world" aria-label="向日葵公路与秋林漫步游戏场景"></canvas>
+<div id="shade"></div>
+<header>
+<div id="brand"><canvas id="badge" width="190" height="190"></canvas><h1 id="title">向日葵公路</h1><canvas id="underline" width="600" height="42"></canvas></div>
+<section id="route"><div class="metric"><svg><use href="#pin"/></svg><span id="next">距下一站</span><b id="distance">300</b><em>m</em></div>
+<div id="rail"><div id="fill"></div><i></i><i></i><i></i><i></i><svg><use href="#flag"/></svg></div></section>
+<nav>
+<button class="round" id="audio" title="关闭音效" aria-label="关闭音效"><svg><use href="#sound"/></svg></button>
+<button class="round" id="screen" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+<button class="round" id="menu" title="玩法说明" aria-label="玩法说明"><svg><use href="#info"/></svg></button>
+</nav>
+</header>
+<aside id="stats">
+<div id="gauge"><canvas width="400" height="400" id="dial"></canvas><div id="velocity"><b id="speed">0</b><small>km/h</small></div></div>
+<div id="loot"><canvas id="token" width="120" height="120"></canvas><b id="count">00</b></div>
+</aside>
+<button id="switch"><svg><use href="#step"/></svg><span>下车漫步</span><kbd>E</kbd></button>
+<div id="launch">
+<button class="paint" id="start"><canvas width="660" height="186"></canvas><svg><use href="#play"/></svg><span>开始驾驶</span></button>
+<div id="keys"><span><kbd>←</kbd><kbd>→</kbd><label>转向</label></span><span><kbd>↑</kbd>加速</span><span><kbd>↓</kbd>减速</span></div>
+</div>
+<div id="touch"><button id="turnL" aria-label="向左"><svg><use href="#left"/></svg></button><div id="pedals">
+<button id="brake" aria-label="按住减速"><svg style="transform:rotate(-90deg)"><use href="#left"/></svg></button>
+<div id="miniSpeed"><strong>0</strong><small>km/h</small></div>
+<button id="boost" aria-label="按住加速"><svg style="transform:rotate(90deg)"><use href="#left"/></svg></button>
+</div><button id="turnR" aria-label="向右"><svg style="transform:rotate(180deg)"><use href="#left"/></svg></button></div>
+<div id="notice" role="status"></div>
+<div id="flash"></div>
+<dialog id="modal" aria-labelledby="headline">
+<h2 id="headline"></h2>
+<p id="note"></p>
+<div id="tally"></div>
+<button id="primary" class="paint"><canvas width="660" height="186"></canvas><svg><use href="#play"/></svg><span></span></button>
+<button id="secondary"></button>
+</dialog>
+<div id="loading">向日葵公路</div>
+</main>
+<script src="paint.js"></script>
+<script src="scene.js"></script><script src="game.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+export default async(p,snap)=>{
+ await p.evaluate(()=>window.testCove.stop())
+ const read=()=>p.evaluate(()=>window.testCove.read()), advance=async t=>{await p.evaluate(t=>window.testCove.advance(t),t);return read()}
+ const key=k=>p.keyboard.press(k)
+ const click=id=>p.locator('#'+id).click({timeout:4000})
+ console.log(await read())
+ await snap('desktop')
+ await key('Space')
+ let s=await advance(1.07)
+ assert.equal(s.phase,'bite')
+ await snap('bite')
+ async function win(){
+ let s=await read()
+ await advance(s.g.center/s.g.speed-s.elapsed);await key('Space')
+ assert.equal((await read()).phase,'reel')
+ await advance(1.24)
+ }
+ await win();assert.equal((await read()).bag,1)
+ s=await advance(9.17)
+ console.log(s)
+ assert.ok(s.loot)
+ await snap('theft')
+ await key('f');s=await advance(.34)
+ assert.equal(s.bag,1);assert.equal(s.loot,false)
+ await key('e');assert.equal((await read()).money,42)
+ for(let i of [3,5]){
+ let [x,y]=(await read()).fish[i]
+ await p.mouse.click(x,y)
+ let s=await advance(1.62)
+ assert.equal(s.phase,'bite')
+ await win()
+ }
+ await key('e');s=await read();console.log('money',s.money)
+ assert.ok(s.money>=180)
+ await click('shop');await snap('shop')
+ await p.locator('[data-buy="0"]').click({timeout:4000})
+ assert.equal((await read()).file.up[0],1)
+ await click('close')
+ await key('b');await snap('book');await key('Escape')
+ await key('Space');s=await advance(7);assert.equal(s.bag,0)
+ await advance(120)
+ s=await read()
+ assert.equal(s.modal,'finish');assert.equal(s.file.day,2)
+ await snap('finish')
+ await click('next');s=await advance(.1);assert.equal(s.bag,0)
+ await p.reload();await p.waitForFunction(()=>window.testCove)
+ assert.equal((await read()).file.day,2)
+ assert.equal((await read()).file.up[0],1)
+ console.log('passed')
+}

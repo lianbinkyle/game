@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080910">
+<title>日落尸潮 · DEAD HOUR</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="app" data-state="home">
+ <div id="scene"></div>
+ <canvas id="world" aria-label="沿第七大道向上跑，穿过车阵，进入绿色避难所"></canvas>
+ <canvas id="air"></canvas>
+ <section id="home" class="panel">
+   <div class="brand"><canvas width="250" height="158" id="title" aria-label="DEAD HOUR"></canvas>
+   <h1>日落尸潮</h1></div>
+   <div class="menu">
+     <button class="primary" id="start"><i data-icon="play"></i><span>开始逃生</span></button>
+     <button class="secondary" id="guide"><i data-icon="book"></i>生存指南</button>
+   </div>
+ </section>
+ <div class="headphones"><i data-icon="phones"></i>建议佩戴耳机，留意左右声响</div>
+ <div id="hud">
+  <div class="meter"><div class="tiny"><i data-icon="sun"></i>日落倒计时</div><strong id="timer"></strong></div>
+  <div class="route"><div><span id="street"></span><b id="distance"></b></div>
+   <div class="track"><div id="progress"></div><i></i><i></i><i></i></div>
+  </div>
+  <div id="warning" aria-live="polite"></div>
+  <div id="banner"></div>
+  <div class="hint"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 移动　 <kbd>空格</kbd> 按住查看</div>
+  <div id="touch">
+   <div id="stick"><div></div></div><button id="look"><i data-icon="eye"></i>查看</button>
+  </div>
+ </div>
+ <div class="tools">
+  <button id="sound" title="静音" aria-label="静音"><i data-icon="sound"></i></button>
+  <button id="full" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
+  <button id="pause" title="暂停 (Esc)" aria-label="暂停"><i data-icon="pause"></i></button>
+ </div>
+ <div id="shade" hidden>
+  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+   <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+   <div class="label" id="eyebrow"></div>
+   <h2 id="heading"></h2>
+   <div id="copy"></div>
+   <div class="buttons"><button id="accept" class="primary"></button><button id="back" class="secondary">返回标题</button></div>
+  </section>
+ </div>
+ <section id="ending" class="panel">
+  <div class="label">07  /  曼哈顿地下避难所</div>
+  <h2>门已落下。</h2>
+  <p>你赶上了最后一班关门铃。<br>对讲机里，传来你自己的声音。</p>
+  <p class="whisper">“别开门。我还在外面。”</p>
+  <div id="stats"></div>
+  <button id="replay" class="secondary">返回标题</button>
+ </section>
+</main>
+<script src="media.js"></script>
+<script src="graphics.js"></script>
+<script src="street.js"></script><script src="game.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+{
+  "name": "crab-cove",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node build.mjs",
+    "test": "node test.mjs 1280 720 check && node test.mjs 1440 900 boss && node test.mjs 390 844 touch && node test.mjs 1280 720 full && node live.mjs"
+  },
+  "dependencies": { "three": "0.160.0" },
+  "devDependencies": { "vite": "7.3.6", "playwright-core": "1.66.1" }
+}

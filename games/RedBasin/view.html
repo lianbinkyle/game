@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>赤岩荒境 · RED BASIN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#192022;color:#fff;font:14px "Microsoft YaHei UI","Microsoft YaHei",sans-serif;user-select:none;--orange:#ffb52c;--ink:#142124;--green:#87e6bb}canvas{display:block}#world,#hud,#shade,#layer,#loading{position:absolute;inset:0}
+#world{width:100%;height:100%;cursor:grab}#world:active{cursor:grabbing}
+#hud,#shade{pointer-events:none}#shade{background:radial-gradient(ellipse at center,transparent 56%,#120e0a30),linear-gradient(#10202b57,transparent 23%,transparent 65%,#110e0861)}
+i{font-style:normal}b,strong{font-weight:800}.num,.tag,.tiny,kbd,#heading,.meta,#dist,#spd{font-family:Consolas,"Courier New",monospace;font-weight:700}small,.tiny,.meta{font-size:11px;letter-spacing:1.6px}svg{display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}button{border:0;background:#112026cc;color:#fff;font:600 13px "Microsoft YaHei",sans-serif;border-radius:5px;cursor:pointer;padding:11px 14px;pointer-events:auto;transition:.15s}button:hover,.primary{color:#151d20;background:var(--orange)}button:active{transform:translateY(1px)}kbd{border:1px solid #ffffff65;box-shadow:0 1px #ffffff77;min-width:21px;text-align:center;display:inline-block;padding:2px 5px;border-radius:4px;font-size:12px;line-height:15px;margin-right:6px}
+#brand{position:absolute;left:3%;top:4%;display:flex;align-items:center;gap:12px;text-shadow:0 1px 7px #13202b60}
+.logo{width:52px;height:41px}.word{font-size:21px;font-weight:950;letter-spacing:5px}.meta{letter-spacing:3.2px;font-size:10px}
+#mission{position:absolute;left:3%;top:calc(4% + 61px);background:linear-gradient(95deg,#111d22e8,#182225bd 77%,#15212618);border-left:4px solid var(--orange);padding:13px 51px 15px 16px;width:327px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+#mission strong{display:block;font-size:21px;letter-spacing:1.6px;margin:5px 0}
+.tag{color:var(--orange);font-size:12px;letter-spacing:1px}
+#summary{font-size:13px;line-height:1.68;color:#fffefa}
+#heading{position:absolute;left:50%;transform:translateX(-50%);top:3%;text-align:center;text-shadow:0 2px 5px #1a252d}
+#dial{width:354px;height:47px}
+#actions{position:absolute;right:3%;top:4%;display:flex;gap:6px;align-items:center}
+#actions button{background:#122027ad;padding:10px 12px}#actions button:hover{color:var(--orange)}
+#pin{position:absolute;text-align:center;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #23190f8a);white-space:nowrap}
+#pin i{background:#162122db;color:#fff;padding:5px 9px;border-radius:3px;font-weight:bold;font-size:13px}#pin b{color:var(--orange);font:900 16px Consolas;margin-left:6px}
+.diamond{margin:14px auto 7px;width:28px;height:28px;transform:rotate(45deg);background:var(--orange);border:2px solid white;border-radius:4px;display:grid;place-items:center}.diamond:before{content:'';width:9px;height:9px;background:#151e23}
+.beam{width:2px;height:50px;background:linear-gradient(white,#ffbb3e00);margin:auto}
+#nav{position:absolute;left:3%;bottom:5%;display:flex;gap:14px;align-items:flex-end}
+#mini{width:172px;border-radius:50%;border:2px solid #f6f3d6ad;box-shadow:0 0 0 5px #101a1c96,0 3px 15px #1e18127d}
+#place{font-size:12px;text-shadow:0 1px 5px #281c0b;font-weight:bold;line-height:1.9;letter-spacing:1px}#place b{font-size:16px}
+#read{position:absolute;right:3%;bottom:4.5%;width:250px;text-shadow:0 1px 6px #231a0e99}
+#gears{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+#gears button{font:800 12px Consolas,sans-serif;letter-spacing:.4px;padding:7px 8px;border-radius:3px;background:#111d21b8;color:#fffb}
+#gears button.on{color:#171f22;background:var(--orange)}
+#gears button:hover{box-shadow:0 0 0 1px white}
+#drive{display:flex;align-items:flex-end;justify-content:space-between;padding:4px 0 9px}
+#spd{font:italic 900 72px/.98 Arial;letter-spacing:-5px}
+#ratio{font:bold 19px Consolas;border:1px solid #fff8;padding:3px 10px;border-radius:4px;margin-bottom:4px;text-align:center}
+#slope{font-size:12px;font-weight:bold;line-height:1.94;padding-bottom:4px}
+#meters{display:flex;border-top:1px solid #fff7;padding-top:9px;gap:17px}
+.meter{flex:1;display:flex;align-items:center;font:700 13px Consolas;gap:7px}.bar{flex:1;height:5px;background:#ffffff46;transform:skew(-15deg)}.bar i{display:block;height:100%;background:var(--orange)}#hp{background:#fff}
+#guide,#event,#warning,#toast,#dronebar{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#guide{bottom:5%;background:#111e21b8;font-size:12px;backdrop-filter:blur(7px);padding:11px 16px;border-radius:5px}
+#guide span+span{margin-left:17px}#guide em{font-style:normal;color:var(--orange)}
+#event{bottom:20%;background:#152126e6;padding:13px 19px;border-radius:5px;font-weight:bold;font-size:16px}
+#progress{position:absolute;bottom:0;left:0;height:4px;background:var(--orange)}
+#warning{bottom:13%;background:#942f17db;border-radius:4px;padding:7px 14px;font-weight:bold}
+#toast{top:19%;background:#142124de;padding:11px 19px;border-radius:4px;font-size:14px;border-top:2px solid var(--orange);white-space:normal;width:max-content;max-width:46vw}
+#dronebar{top:12%;color:#172c30;background:var(--green);font-weight:bold;padding:6px 14px;border-radius:4px}
+#reticle{position:absolute;left:50%;top:50%;width:32px;height:32px;border:2px solid white;border-radius:100%;transform:translate(-50%,-50%);box-shadow:0 0 3px #0008}#reticle:after{content:'';position:absolute;left:12px;top:12px;width:4px;height:4px;background:white}
+[hidden],#layer[hidden],#loading[hidden]{display:none!important}
+#layer,#loading{display:grid;place-items:center;background:#0d1a20bd;backdrop-filter:blur(9px);z-index:4}
+.panel{background:#172528f5;box-shadow:0 26px 90px #0006;border:1px solid #f5f1d321;border-radius:10px;padding:27px;max-height:93vh;overflow:auto;position:relative;width:min(760px,93vw)}
+h1,h2,h3,p{margin:0}h2{font-size:28px;letter-spacing:2px;margin:8px 0 16px}p{color:#cdd8d4;line-height:1.85;margin:8px 0 17px}
+.close{position:absolute;top:18px;right:18px;font-size:19px;background:#ffffff18;line-height:1}
+.panel button:not(.primary){background:#ffffff12}.panel button:hover{color:#ffbc3c}.panel .primary:hover{color:#142124;background:#ffcb5c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px 22px;margin:9px 0 19px}.row{padding:9px 2px;border-bottom:1px solid #ffffff1f;display:flex;align-items:center;justify-content:space-between;font-size:13px}.row kbd{color:#ffcb59}
+#atlas{width:max-content;display:flex;gap:24px;max-width:97vw}
+#map{width:min(77vh,61vw);height:min(77vh,61vw);cursor:crosshair;border:1px solid #c4bc8c65;border-radius:4px}
+#side{width:254px}#side button:not(.close){width:100%;text-align:left;padding:9px 12px;margin:3px 0}#side button span{float:right;font:700 14px Consolas}
+#side p{font-size:12px;margin:8px 0}#side h2{font-size:24px}.mint{color:var(--green)}
+#loading{background:#142326;text-align:center;letter-spacing:4px}#loading h1{font-size:42px;margin:14px}
+@media(max-width:1100px){#place{display:none}#mini{width:142px}#read{width:212px}#gears button{font-size:11px;padding:6px}#dial{width:275px}#guide{bottom:3%}#mission{width:275px;padding-right:28px}#actions button{padding:8px}}
+@media(max-height:700px){#mission{top:80px;padding-top:7px;padding-bottom:7px}#mini{width:130px}#spd{font-size:54px}#guide{bottom:3%}.row{padding:6px}#side button:not(.close){padding:6px}}
+</style></head><body>
+<canvas id="world"></canvas>
+<div id="shade"></div>
+<div id="hud">
+<div id="brand"><svg class="logo" viewBox="0 0 59 44"><circle cx="39" cy="12" r="10" stroke="none" fill="#ffb52c"/><path stroke-width="3.8" d="M3 39L21 6 39 39H3M32 25L39 15 56 39H45M13 22L22 26 27 19"/></svg><div><div class="word">赤岩荒境</div><div class="meta">R E D &nbsp; B A S I N</div></div></div>
+<div id="mission"><div class="tag" id="chapter"></div><strong id="objective"></strong><div id="summary"></div></div>
+<div id="heading"><canvas width="708" height="94" id="dial"></canvas></div>
+<div id="actions"><button data-key="KeyM"><kbd>M</kbd>地图</button><button data-key="KeyQ"><kbd>Q</kbd>无人机</button><button data-key="Escape"><svg width="18" height="20" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button></div>
+<div id="pin"><i></i><div class="diamond"></div><div class="beam"></div></div>
+<div id="nav"><canvas id="mini" width="360" height="360"></canvas><div id="place"></div></div>
+<div id="read"><div id="gears"><button data-key="KeyZ" id="awd" title="Z 切换驱动">4×4</button><button data-key="KeyL" id="low" title="L 低速挡">LOW</button><button data-key="KeyX" id="lock" title="X 差速锁">DIFF</button><button data-key="KeyT" id="soft" title="T 胎压">2.4 BAR</button></div>
+<div id="drive"><div id="slope"></div><div><div id="ratio">D</div><div class="tiny">KM/H</div></div><div id="spd">00</div></div>
+<div id="meters"><div class="meter"><svg width="19" height="20" viewBox="0 0 24 24"><path d="M3 21V3H14V21M1 21H16M4 10H14M14 13Q17 12 17 16T21 17V9L17 4M21 9H18V6"/></svg><div class="bar"><i id="fuel"></i></div><span id="fuelv"></span></div><div class="meter"><svg width="19" height="20" viewBox="0 0 24 24"><path d="M15 3A6 6 0 0 0 9 11L2 18 6 22 13 15A6 6 0 0 0 21 8L17 11 13 7Z"/></svg><div class="bar"><i id="hp"></i></div><span id="hpv"></span></div></div></div>
+<div id="guide"></div><div id="event" hidden><span id="action"></span><div id="progress"></div></div><div id="warning" hidden></div><div id="toast" hidden></div><div id="dronebar" hidden></div><div id="reticle" hidden></div>
+</div><div id="layer" hidden></div><div id="loading"><div><div class="tag">RED BASIN &nbsp; / &nbsp; FIELD SURVEY</div><h1>赤岩荒境</h1><div id="status">正在生成峡谷地貌…</div></div></div>
+<script>/*GAME*/</script></body></html>
